@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bandarban: Beyond the Label</title>
+<style>
+:root{--ink:#122c27;--mut:#1f3a34;--gold:#b06800;--jade:#0d7a62;--rose:#c0392b;--op:.4;--card:rgba(255,255,255,var(--op));--line:rgba(18,44,39,.14);
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--sans:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#e4eef2;color:var(--ink);font-family:var(--sans)}
+#bg{position:fixed;inset:0;width:100%;height:100%;display:block}
+#veil{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 78% 68% at 50% 50%,rgba(255,255,255,.3),rgba(255,255,255,.07) 72%,rgba(255,255,255,0));opacity:calc(1 - var(--op))}
+#stage{text-shadow:0 0 2px #fff,0 0 6px rgba(255,255,255,.98),0 0 13px rgba(255,255,255,.9),0 0 24px rgba(255,255,255,.7)}
+#stage{position:fixed;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0}
+.slide{position:absolute;inset:0;padding:74px 96px 90px;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}
+.slide.on{opacity:1;visibility:visible}
+.r{opacity:0;transform:translateY(26px)}
+.on .r{opacity:1;transform:none;transition:opacity .8s ease calc(var(--i,0)*.16s + .2s),transform .8s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*.16s + .2s)}
+.kick{font-size:21px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:16px;margin-bottom:14px;text-shadow:0 0 10px #fff,0 0 22px #fff}
+.kick::before{content:"";width:74px;height:12px;background:repeating-linear-gradient(90deg,var(--rose) 0 6px,#e0a030 6px 12px,var(--jade) 12px 18px,transparent 18px 22px)}
+h1,h2,h3{font-family:var(--serif);font-weight:700;color:var(--ink)}
+h1,h2,.quote,.tagline{text-shadow:0 0 14px rgba(255,255,255,.95),0 0 36px rgba(255,255,255,.85),0 0 70px rgba(255,255,255,.6)}
+h1{font-size:132px;line-height:1;letter-spacing:-.015em}
+h2{font-size:64px;line-height:1.1;margin-bottom:34px}
+h2 em,h1 em{font-style:italic;color:var(--gold)}
+h3{font-size:35px;line-height:1.15;margin-bottom:10px}
+p,li{font-size:27px;line-height:1.42;color:var(--mut);font-weight:500}
+b{color:var(--ink)}
+.card{background:var(--card);border:1px solid rgba(18,44,39,calc(var(--op)*.16));border-radius:22px;padding:28px 30px;backdrop-filter:blur(calc(var(--op)*8px));-webkit-backdrop-filter:blur(calc(var(--op)*8px));box-shadow:0 14px 38px rgba(24,60,58,calc(var(--op)*.16));transition:background .4s}
+.plate{background:var(--card);border-radius:20px;padding:20px 34px;box-shadow:0 10px 30px rgba(24,60,58,calc(var(--op)*.12))}
+.g{display:grid;gap:24px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+ul{list-style:none;display:flex;flex-direction:column;gap:13px}
+li{position:relative;padding-left:30px}
+li::before{content:"";position:absolute;left:2px;top:15px;width:11px;height:11px;transform:rotate(45deg);background:var(--jade)}
+.src{align-self:flex-start;font-size:17px;color:var(--mut);margin-top:18px;background:rgba(255,255,255,calc(var(--op)*.9));padding:6px 16px;border-radius:99px}
+.center .src{align-self:center}
+.big{font-family:var(--serif);font-size:62px;line-height:1.05;color:var(--gold);font-weight:700}
+.who{position:absolute;top:34px;right:48px;font-size:18px;font-weight:700;letter-spacing:.08em;padding:9px 20px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.who i{font-style:normal;color:var(--jade);margin-right:10px}
+.next{position:absolute;right:96px;bottom:46px;font-size:21px;font-weight:700;padding:10px 22px;border-radius:99px;border:2px solid var(--gold);background:var(--card);color:var(--ink)}
+.next i{font-style:normal;color:var(--gold)}
+svg{text-shadow:none}svg text{font-family:var(--sans)}
+.art{width:100%;height:132px;border-radius:14px;display:block;margin-bottom:18px;border:1px solid var(--line)}
+.title{align-items:center;text-align:center}
+.title .kick::after{content:"";width:74px;height:12px;background:repeating-linear-gradient(90deg,var(--rose) 0 6px,#e0a030 6px 12px,var(--jade) 12px 18px,transparent 18px 22px)}
+.tagline{font-family:var(--serif);font-style:italic;font-size:42px;color:var(--ink);margin-top:20px}
+.team{display:flex;gap:20px;margin-top:56px;justify-content:center}
+.team div{min-width:320px;padding:18px 24px;border-radius:18px;background:var(--card);border:1px solid rgba(18,44,39,calc(var(--op)*.14));box-shadow:0 10px 30px rgba(24,60,58,calc(var(--op)*.12))}
+.team b{display:block;font-size:23px}.team span{display:block;font-size:19px;color:var(--gold);margin-top:5px;font-weight:700}
+.quote{font-family:var(--serif);font-size:112px;line-height:1.08;font-style:italic;color:var(--ink)}
+.center{align-items:center;text-align:center}
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.road .card h3 small{display:block;font-family:var(--sans);font-size:18px;letter-spacing:.16em;text-transform:uppercase;color:var(--jade);margin-bottom:10px}
+.road .hot{border:2px solid var(--gold);box-shadow:0 0 0 5px rgba(176,104,0,.12),0 14px 38px rgba(24,60,58,.16)}
+.bar{display:grid;grid-template-columns:190px 1fr 100px;align-items:center;gap:18px;margin:11px 0;font-size:24px;font-weight:600;color:var(--ink)}
+.bar b{display:block;height:28px;border-radius:99px;background:linear-gradient(90deg,var(--jade),#59c3a0);width:0}
+.on .bar b{width:var(--w);transition:width 1.4s cubic-bezier(.2,.8,.2,1) .8s}
+.bar em{font-style:normal}
+.time{display:grid;grid-template-columns:200px 1fr;gap:6px 22px;align-items:baseline}
+.time dt{font-family:var(--serif);font-size:34px;color:var(--gold);font-weight:700;text-align:right;padding:9px 0}
+.time dd{font-size:24px;line-height:1.35;color:var(--mut);border-left:3px solid var(--jade);padding:9px 0 9px 22px}
+.stamp{display:inline-block;font-family:var(--serif);font-size:44px;font-weight:700;color:var(--rose);border:5px solid var(--rose);border-radius:12px;padding:4px 24px;transform:rotate(-4deg) scale(2.2);opacity:0;background:#fff4f2;text-shadow:none}
+.on .stamp{opacity:1;transform:rotate(-4deg) scale(1);transition:all .5s cubic-bezier(.2,1.5,.4,1) 1.3s}
+.num{font-family:var(--serif);font-size:30px;color:#fff;background:var(--gold);width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:16px}
+.refs{columns:2;column-gap:44px;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:20px;padding:28px 34px}
+.refs p{font-size:15.5px;line-height:1.34;padding-left:28px;text-indent:-28px;margin-bottom:9px;break-inside:avoid;overflow-wrap:anywhere;color:var(--ink)}
+#bar{position:fixed;left:0;top:0;height:5px;background:linear-gradient(90deg,var(--jade),#e0a030);z-index:5;transition:width .6s}
+#ui{position:fixed;z-index:6;left:14px;bottom:12px;display:flex;gap:6px;align-items:center;opacity:.55;transition:opacity .3s;flex-wrap:wrap;max-width:96vw}
+#ui:hover,#ui:focus-within{opacity:1}
+#ui button,#ui label{font:600 13px var(--sans);color:var(--ink);background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:99px;padding:7px 12px;cursor:pointer}
+#ui span{font-size:12px;font-variant-numeric:tabular-nums;padding:3px 7px;color:var(--ink);background:rgba(255,255,255,.75);border-radius:8px}
+#ui input[type=range]{width:80px;accent-color:var(--gold)}
+#notes{position:fixed;z-index:7;right:14px;top:14px;bottom:58px;width:min(470px,94vw);overflow:auto;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:16px;padding:18px 22px;display:none;box-shadow:0 20px 50px rgba(0,0,0,.22)}
+#notes.on{display:block}
+#notes h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+#notes p{font-size:17px;line-height:1.58;margin-bottom:12px;color:#1b302c}
+#notes p i{color:var(--jade);font-style:normal;font-size:13px}
+.sn{display:none}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas><div id="veil"></div><div id="bar"></div>
+<div id="stage">
+
+<!-- ========== SPEAKER 1 ========== -->
+<section class="slide title">
+ <div class="kick r">Group Informative Speech · ENG111</div>
+ <h1 class="r" style="--i:1">Bandarban</h1>
+ <div class="tagline r" style="--i:2">Hills, rivers, many peoples, and one mistaken label</div>
+ <div class="team r" style="--i:3" id="team"></div>
+ <div class="sn" data-s="1">
+  <p>Good morning, everyone. <i>[smile, pause]</i> My name is <span data-n="1"></span>, and with me are <span data-n="2"></span> and <span data-n="3"></span>. Before we tell you our topic, I want you to imagine something.</p>
+ </div>
+</section>
+
+<section class="slide center">
+ <div class="kick r">Imagine this</div>
+ <div class="quote r" style="--i:1">“Are you<br>from <em style="color:var(--gold)">China?</em>”</div>
+ <p class="r plate" style="--i:3;max-width:1000px;margin-top:40px;font-size:32px;color:var(--ink)">You were born in Bangladesh. You hold a Bangladeshi passport.<br>Someone in your own country still asks you this.</p>
+ <div class="sn" data-s="1">
+  <p>You are standing in a market in your own country. A stranger looks at your face, laughs, and asks, <b>“Are you from China?”</b> <i>[pause 3 seconds]</i></p>
+  <p>Many indigenous people from our hill districts hear this question. Some hear worse. Today we will take you to their home, Bandarban, and then we will ask one honest question: is there any truth in that label?</p>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kick r">Our journey</div>
+ <h2 class="r" style="--i:1">Three speakers, <em>one district</em></h2>
+ <div class="road">
+  <div class="card r" style="--i:2"><h3><small>First · <span data-n="1"></span></small>The land</h3><ul><li>Location and map</li><li>Hills, rivers, climate</li></ul></div>
+  <div class="card r" style="--i:3"><h3><small>Then · <span data-n="2"></span></small>The life</h3><ul><li>Peoples and culture</li><li>Places and architecture</li><li>Famous people and food</li></ul></div>
+  <div class="card r hot" style="--i:4"><h3><small>Finally · <span data-n="3"></span></small>The label</h3><ul><li>“Are they Chinese?”</li><li>History, science, verdict</li></ul></div>
+ </div>
+ <div class="sn" data-s="1">
+  <p>We will travel in three steps. First, I will show you the land. Then, <span data-n="2"></span> will introduce its life: its peoples, places, personalities and food. Finally, <span data-n="3"></span> will examine the stereotype with history and science. So, where exactly is Bandarban?</p>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kick r">Geography · Location</div>
+ <h2 class="r" style="--i:1">The south-eastern <em>corner</em></h2>
+ <div style="display:grid;grid-template-columns:640px 1fr;gap:50px;align-items:center">
+  <div class="card r" style="--i:2;padding:10px"><svg id="map" viewBox="0 0 620 580" width="100%" height="580" role="img" aria-label="Schematic map of Bangladesh showing Bandarban in the south-east"></svg></div>
+  <div class="g">
+   <div class="g g2">
+    <div class="card r" style="--i:3"><div class="big">4,479</div><p>square kilometres</p></div>
+    <div class="card r" style="--i:4"><div class="big">4.81 <span style="font-size:36px">lakh</span></div><p>people (2022 census)</p></div>
+   </div>
+   <div class="card r" style="--i:5"><ul>
+    <li><b>Division:</b> Chattogram</li>
+    <li><b>North:</b> Rangamati</li>
+    <li><b>West:</b> Chattogram and Cox’s Bazar</li>
+    <li><b>South and east:</b> Myanmar</li>
+    <li><b>7 upazilas</b>, district since 1981</li>
+   </ul></div>
+  </div>
+ </div>
+ <div class="src r" style="--i:6">Sources: Banglapedia, “Bandarban District”; BBS Population and Housing Census 2022. Map: original schematic, not to scale.</div>
+ <div class="sn" data-s="1">
+  <p>Please look at the map. <i>[point]</i> Bandarban is in the far south-east of Bangladesh, in Chattogram Division. To its north is Rangamati. To its west are Chattogram and Cox’s Bazar. And to its south and east lies Myanmar. Please remember that neighbour, because it will matter later.</p>
+  <p>According to Banglapedia, the district covers about four thousand four hundred and seventy-nine square kilometres. However, the 2022 census counted only about four lakh eighty-one thousand people. In other words, there is a lot of land and very few people. It has seven upazilas, and it became a district in 1981. It is one of the three hill districts of the Chittagong Hill Tracts, along with Rangamati and Khagrachhari.</p>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kick r">Geography · Landscape and climate</div>
+ <h2 class="r" style="--i:1">Where the clouds sit <em>below you</em></h2>
+ <div class="g g4">
+  <div class="card r" style="--i:2"><h3>Peaks</h3><ul><li><b>Tazingdong</b>, officially the highest</li><li><b>Keokradong</b></li><li><b>Saka Haphong</b>, about 1,052 m, measured higher by trekkers</li></ul></div>
+  <div class="card r" style="--i:3"><h3>Rivers</h3><ul><li><b>Sangu</b> (Shankha): rises in the Arakan Hills, flows north</li><li><b>Matamuhuri</b></li></ul></div>
+  <div class="card r" style="--i:4"><h3>Climate</h3><ul><li>Tropical monsoon</li><li>Heavy rain: about <b>2,500–3,800 mm</b> a year in the southern hill tracts</li><li>Cool, misty winters</li></ul></div>
+  <div class="card r" style="--i:5"><h3>The name</h3><ul><li>Legend: monkeys formed a line to cross a swollen stream</li><li>In Marma, <b>“maak”</b> is monkey and <b>“chi”</b> is dam</li></ul></div>
+ </div>
+ <div class="src r" style="--i:6">Sources: Banglapedia; Bandarban District Portal (name legend); peak heights differ between official and field measurements.</div>
+ <div class="next r" style="--i:7">Up next <i>→ <span data-n="2"></span></i></div>
+ <div class="sn" data-s="1">
+  <p>Now, what does the land look like? Imagine long green ridges, one behind another, and on winter mornings a white sea of cloud below your feet.</p>
+  <p>Bandarban has some of the highest peaks in the country. Officially, Tazingdong is the highest. However, trekkers measured another summit, Saka Haphong, at about one thousand and fifty-two metres, so the debate continues. Keokradong is another famous peak.</p>
+  <p>Two main rivers run through these hills: the Sangu and the Matamuhuri. The Sangu begins in the Arakan Hills and, unusually, flows towards the north. The climate is tropical monsoon, with very heavy rain in summer and cool, misty winters.</p>
+  <p>Even the name has a story. According to the district portal, monkeys once held on to one another to cross a flooded stream. In the Marma language, “maak” means monkey and “chi” means dam. That is how we got “Bandarban”.</p>
+  <p>So that is the land. But a land is nothing without its people. To tell you about them, I now invite <span data-n="2"></span>.</p>
+ </div>
+</section>
+
+<!-- ========== SPEAKER 2 ========== -->
+<section class="slide">
+ <div class="kick r">Culture · Peoples and languages</div>
+ <h2 class="r" style="--i:1">Not one “tribe”. <em>Many peoples of the hills.</em></h2>
+ <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:30px">
+  <div class="card r" style="--i:2">
+   <div class="bar"><span>Bengali</span><b style="--w:100%"></b><em>58.9%</em></div>
+   <div class="bar"><span>Marma</span><b style="--w:29.7%"></b><em>17.5%</em></div>
+   <div class="bar"><span>Mro</span><b style="--w:18.2%"></b><em>10.7%</em></div>
+   <div class="bar"><span>Tripura</span><b style="--w:8%"></b><em>4.7%</em></div>
+   <div class="bar"><span>Tanchangya</span><b style="--w:5.3%"></b><em>3.1%</em></div>
+   <div class="bar"><span>Bawm</span><b style="--w:4.2%"></b><em>2.5%</em></div>
+   <p style="font-size:21px;margin-top:12px">Also Chakma, Khumi, Chak, Khyang and others</p>
+  </div>
+  <div class="card r" style="--i:3"><h3>Each has its own voice</h3><ul>
+   <li><b>Marma:</b> an Arakanese dialect, written in Burmese script; mostly Buddhist</li>
+   <li><b>Mro:</b> own language and own alphabet</li>
+   <li><b>Bawm:</b> own language; mostly Christian</li>
+   <li><b>Bangla</b> connects communities</li>
+  </ul></div>
+ </div>
+ <div class="src r" style="--i:4">Sources: BBS Census 2022 (district figures); Banglapedia, “Marma, The”.</div>
+ <div class="sn" data-s="2">
+  <p>Thank you, <span data-n="1"></span>. You have seen the land, and now let us meet the people. Many of us use one word, “tribal”, as if they were all the same. They are not.</p>
+  <p>According to the 2022 census, about fifty-nine percent of Bandarban’s people are Bengali. The largest indigenous community is the Marma, followed by the Mro, Tripura, Tanchangya and Bawm, along with several smaller groups. Each has its own language and customs. For example, the Marma speak an Arakanese dialect and write it in Burmese script, while the Mro have their own alphabet.</p>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kick r">Culture · Festivals, dress and homes</div>
+ <h2 class="r" style="--i:1">When the New Year arrives, <em>water flies</em></h2>
+ <div class="g g3">
+  <div class="card r" style="--i:2">
+   <svg class="art" viewBox="0 0 400 132" preserveAspectRatio="xMidYMid slice"><rect width="400" height="132" fill="#cfeaf1"/><g fill="none" stroke="#2f97b8" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14"><path d="M20 120Q120 -30 210 100"/><path d="M380 120Q290 -40 185 105"/><path d="M60 132Q150 20 240 128"/><path d="M340 132Q260 10 150 126"/></g><circle cx="200" cy="38" r="15" fill="#f0a63a"/></svg>
+   <h3>Sangrai</h3><ul><li>Marma New Year, mid-April</li><li>Water festival: blessing and goodwill</li><li><b>Rajpunyah:</b> the Bohmong king’s tax festival, since 1875</li></ul></div>
+  <div class="card r" style="--i:3">
+   <svg class="art" viewBox="0 0 400 132" preserveAspectRatio="xMidYMid slice"><defs><pattern id="wv" width="48" height="132" patternUnits="userSpaceOnUse"><rect width="48" height="132" fill="#7c2431"/><rect y="14" width="48" height="10" fill="#f2c46d"/><rect y="108" width="48" height="10" fill="#f2c46d"/><path d="M0 66L24 40L48 66L24 92Z" fill="#14343a"/><path d="M12 66L24 53L36 66L24 79Z" fill="#7fd6b4"/></pattern></defs><rect width="400" height="132" fill="url(#wv)"/></svg>
+   <h3>Woven dress</h3><ul><li>Marma <b>thami</b> (sarong) and <b>angi</b> (blouse)</li><li>Many families weave their own cloth</li><li><b>Bawm</b> bamboo dance</li></ul></div>
+  <div class="card r" style="--i:4">
+   <svg class="art" viewBox="0 0 400 132" preserveAspectRatio="xMidYMid slice"><rect width="400" height="132" fill="#d7ecdf"/><path d="M0 105Q110 70 220 100T400 90V132H0Z" fill="#8fc39d"/><g stroke="#e0b978" stroke-width="5"><path d="M140 82V122M180 82V120M220 82V118M260 82V116"/></g><rect x="130" y="52" width="140" height="32" fill="#b98a4e"/><path d="M112 54L200 14L288 54Z" fill="#7a5a32"/><rect x="188" y="62" width="22" height="22" fill="#3a2a17"/><path d="M200 84L170 122" stroke="#e0b978" stroke-width="4"/></svg>
+   <h3>Machang homes</h3><ul><li>Bamboo houses on raised platforms</li><li>Space below for wood, animals and weaving</li><li><b>Mro plung:</b> a gourd and bamboo mouth organ</li></ul></div>
+ </div>
+ <div class="src r" style="--i:5">Sources: Banglapedia (“Marma”, “Bawm”, “Mru”); Dhaka Tribune; Wikipedia, “Rajpunyah”. Illustrations: original.</div>
+ <div class="sn" data-s="2">
+  <p>Their culture is just as colourful. In mid-April, the Marma celebrate Sangrai, their New Year, and people splash water on one another as a blessing. Another event is Rajpunyah, when the Bohmong king receives land tax in a grand fair, a custom dating from 1875. In daily life, many Marma wear the thami and angi, and many families live in bamboo houses on raised platforms called machang. The Mro, meanwhile, are known for the plung, a mouth organ made from bamboo and gourd.</p>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kick r">Tourism and architectural heritage</div>
+ <h2 class="r" style="--i:1">Four places you <em>will not forget</em></h2>
+ <div class="g g4">
+  <div class="card r" style="--i:2">
+   <svg class="art" viewBox="0 0 300 132" preserveAspectRatio="xMidYMid slice"><rect width="300" height="132" fill="#cfe2f0"/><g fill="#e09a2a"><path d="M70 132V108H230V132ZM88 108V90H212V108ZM108 90Q110 52 150 44Q190 52 192 90ZM140 46L150 4L160 46Z"/><path d="M52 132L64 78L76 132ZM224 132L236 78L248 132Z"/></g></svg>
+   <h3>Golden Temple</h3><p><b>Buddha Dhatu Jadi</b>, built in 2000. Theravada temple with the country’s second-largest Buddha statue.</p></div>
+  <div class="card r" style="--i:3">
+   <svg class="art" viewBox="0 0 300 132" preserveAspectRatio="xMidYMid slice"><rect width="300" height="132" fill="#b8d6e8"/><path d="M0 76L60 30L120 78L190 22L300 90V132H0Z" fill="#5d9a7f"/><g fill="#f4f7f5" opacity=".92"><ellipse cx="60" cy="96" rx="90" ry="22"/><ellipse cx="190" cy="106" rx="120" ry="24"/><ellipse cx="280" cy="92" rx="60" ry="16"/></g></svg>
+   <h3>Nilgiri</h3><p>A hilltop viewpoint on the Thanchi road, famous for clouds drifting below.</p></div>
+  <div class="card r" style="--i:4">
+   <svg class="art" viewBox="0 0 300 132" preserveAspectRatio="xMidYMid slice"><rect width="300" height="132" fill="#c3dfe6"/><path d="M0 40L70 70L150 55L230 76L300 36V132H0Z" fill="#6aa585"/><ellipse cx="150" cy="104" rx="108" ry="24" fill="#2587a8"/><path d="M95 102h55M160 112h50" stroke="#bfeaf2" stroke-width="4"/></svg>
+   <h3>Boga Lake</h3><p>A natural lake high in the hills of Ruma, wrapped in local dragon legends.</p></div>
+  <div class="card r" style="--i:5">
+   <svg class="art" viewBox="0 0 300 132" preserveAspectRatio="xMidYMid slice"><rect width="300" height="132" fill="#cfe6d8"/><path d="M0 40H110V132H0ZM190 40H300V132H190Z" fill="#8bb39c"/><path d="M110 40H190L222 132H78Z" fill="#f2fcfd"/><path d="M128 44L108 128M150 44V128M172 44L192 128" stroke="#78bccb" stroke-width="4"/></svg>
+   <h3>Nafakhum</h3><p>A wide waterfall near Remakri in Thanchi, reached by boat and on foot.</p></div>
+ </div>
+ <div class="src r" style="--i:6">Sources: The Daily Star; The Business Standard; UNB; Bandarban Hill District Council. Illustrations: original, not photographs.</div>
+ <div class="sn" data-s="2">
+  <p>Naturally, such a place attracts visitors. The first stop is the Golden Temple, known as Buddha Dhatu Jadi. Built in 2000, this Theravada temple shines on a hilltop and, according to The Daily Star, holds the country’s second-largest Buddha statue. Its style reflects Buddhist architecture from Myanmar and Thailand. Next is Nilgiri, where clouds float below you. Then there is Boga Lake, a natural lake in the hills with old dragon legends, and finally Nafakhum, a wide waterfall that you reach by boat and on foot.</p>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kick r">Famous people</div>
+ <h2 class="r" style="--i:1">Courage and <em>an alphabet</em></h2>
+ <div class="g g2">
+  <div class="card r" style="--i:2"><h3>U K Ching Marma, <span style="color:var(--gold)">Bir Bikrom</span></h3><ul>
+   <li>Served in the East Pakistan Rifles</li>
+   <li>Fought for Bangladesh in the <b>1971</b> Liberation War</li>
+   <li>The only indigenous freedom fighter honoured with this gallantry award</li>
+  </ul></div>
+  <div class="card r" style="--i:3"><h3>Menley Mro</h3><div class="big" style="font-size:66px;margin:0 0 10px">1980s</div><ul>
+   <li>A teenager from the Chimbuk hills</li>
+   <li>Created the <b>Mro alphabet</b> in the 1980s</li>
+   <li>It is now in Unicode, so it can be typed on computers</li>
+  </ul></div>
+ </div>
+ <div class="src r" style="--i:4">Sources: The Daily Star (2014); bdnews24.com (2026); Unicode “Mro” block U+16A40–16A6F.</div>
+ <div class="sn" data-s="2">
+  <p>Bandarban has also produced remarkable people. In 1971, a Marma soldier named U K Ching fought for the independence of Bangladesh. He received the Bir Bikrom, and he is the only indigenous freedom fighter to receive that honour. <i>[pause]</i> Please remember him when we discuss who is “foreign”.</p>
+  <p>Another example is Menley Mro. As a teenager in the Chimbuk hills, he created an alphabet for his people, who had no widely used script of their own. Today, that alphabet can be typed on a computer.</p>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kick r">Local food</div>
+ <h2 class="r" style="--i:1">Taste <em>the hills</em></h2>
+ <div class="g g3">
+  <div class="card r" style="--i:2">
+   <svg class="art" viewBox="0 0 400 132" preserveAspectRatio="xMidYMid slice"><rect width="400" height="132" fill="#f5e6cf"/><path d="M110 56H290Q275 126 200 126T110 56Z" fill="#c9d8d2"/><ellipse cx="200" cy="56" rx="90" ry="17" fill="#d9a65a"/><path d="M135 56q20 -14 40 0t40 0t45 -2M150 62q20 -12 40 0t45 0" stroke="#fff6df" stroke-width="4" fill="none"/><path d="M225 50L300 6M240 56L316 16" stroke="#e0b978" stroke-width="5"/></svg>
+   <h3>Mundi</h3><p>A Marma soup of <b>handmade rice noodles</b>. Easy to find in Bandarban town.</p></div>
+  <div class="card r" style="--i:3">
+   <svg class="art" viewBox="0 0 400 132" preserveAspectRatio="xMidYMid slice"><rect width="400" height="132" fill="#f5e6cf"/><g transform="rotate(-14 200 66)"><rect x="80" y="44" width="240" height="46" rx="12" fill="#86a64d"/><path d="M140 44v46M215 44v46M280 44v46" stroke="#4f6a2b" stroke-width="6"/><ellipse cx="320" cy="67" rx="12" ry="23" fill="#d8c48a"/></g><path d="M120 132q8-30 24-10q10-34 28-4q14-32 28 0q16-24 24 14Z" fill="#f08a4e"/></svg>
+   <h3>Bamboo chicken</h3><p>Chicken and spices cooked <b>inside a bamboo tube</b> over fire, often eaten with sticky binni rice.</p></div>
+  <div class="card r" style="--i:4">
+   <svg class="art" viewBox="0 0 400 132" preserveAspectRatio="xMidYMid slice"><rect width="400" height="132" fill="#e4efd9"/><ellipse cx="200" cy="92" rx="104" ry="30" fill="#d8d2c4"/><ellipse cx="200" cy="86" rx="74" ry="18" fill="#8a5a45"/><path d="M96 40q40-30 62 16q-44 10-62-16ZM304 36q-44-26-60 22q42 8 60-22Z" fill="#7fbf6a"/></svg>
+   <h3>Nappi</h3><p>A <b>fermented</b> fish or shrimp paste. A little gives a deep, salty flavour to vegetables.</p></div>
+ </div>
+ <div class="src r" style="--i:5">Sources: Dhaka Tribune; The Financial Express; The Business Standard. Illustrations: original.</div>
+ <div class="next r" style="--i:6">Up next <i>→ <span data-n="3"></span></i></div>
+ <div class="sn" data-s="2">
+  <p>And no journey is complete without food. In Bandarban town, you should try mundi, a Marma soup made with handmade rice noodles. There is also bamboo chicken, cooked inside a bamboo tube, which gives it a smoky smell. Finally, there is nappi, a fermented fish or shrimp paste that adds a strong, salty flavour.</p>
+  <p>So, they have their own languages, festivals, heroes and food, all rooted here. Why, then, do so many people still call them Chinese? <span data-n="3"></span> will answer that question.</p>
+ </div>
+</section>
+
+<!-- ========== SPEAKER 3 ========== -->
+<section class="slide center">
+ <div class="kick r">The stereotype</div>
+ <div class="quote r" style="--i:1;font-size:100px">“The hill people<br>are <em style="color:var(--rose)">Chinese.</em>”</div>
+ <div class="card r" style="--i:3;margin-top:44px;max-width:1050px">
+  <p style="font-size:29px;color:var(--ink)">Often thrown as a mocking slur, <b>“ching chong”</b>, face to face and online.</p>
+  <p style="margin-top:10px">In a 2025 study of 30 young indigenous people from the Hill Tracts, <b>most</b> said they had been called ethnic slurs such as this.</p>
+ </div>
+ <div class="src r" style="--i:4">Source: Rofi et al. (2025), CHI Conference on Human Factors in Computing Systems. The slur is quoted only to explain the problem.</div>
+ <div class="sn" data-s="3">
+  <p>Thank you, <span data-n="2"></span>. Now back to our opening question. The stereotype says, “The hill people are Chinese.” Sometimes it is a question, and sometimes a mocking sound, “ching chong”. I say it only once, because it is a slur. <i>[pause]</i> In a 2025 study of thirty young indigenous people from the Hill Tracts, most had been called slurs like this.</p>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kick r">Why do people believe it?</div>
+ <h2 class="r" style="--i:1">There is a small seed. <em>The tree is wrong.</em></h2>
+ <div class="g g3">
+  <div class="card r" style="--i:2"><div class="num">1</div><h3>Appearance</h3><p>Many hill people have <b>East and Southeast Asian features</b>. But so do people in Myanmar, Thailand, Nepal and Northeast India. A face is not a passport.</p></div>
+  <div class="card r" style="--i:3"><div class="num">2</div><h3>Language family</h3><p>Marma, Mro and Bawm belong to the large <b>Sino-Tibetan</b> family, which includes Chinese. But Bangla and English share a family too. Are we English?</p></div>
+  <div class="card r" style="--i:4"><div class="num">3</div><h3>Distance</h3><p>Many Bengalis <b>rarely meet</b> hill communities and learn little about their histories. One easy label fills the gap.</p></div>
+ </div>
+ <div class="sn" data-s="3">
+  <p>Why does it continue? To be fair, there is a small seed. First, appearance: many hill people have East or Southeast Asian features. However, so do millions in Myanmar, Thailand and Nepal. Second, language: Marma, Mro and Bawm belong to the Sino-Tibetan family, which includes Chinese. But that link is thousands of years old. Bangla and English also share a family. <i>[pause, smile]</i> Are we English? Third, distance: many of us rarely meet hill people, so one label replaces knowledge.</p>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kick r">History · How did they come here?</div>
+ <h2 class="r" style="--i:1">The roads lead to <em>Arakan and the Chin Hills</em></h2>
+ <div style="display:grid;grid-template-columns:1fr 560px;gap:34px;align-items:center">
+  <dl class="card time r" style="--i:2">
+   <dt>1500s–1700s</dt><dd><b>Marma</b> ancestors, closely related to the Rakhine, move from <b>Arakan</b> (now Rakhine State, Myanmar)</dd>
+   <dt>1599</dt><dd>The <b>Bohmong</b> royal line begins with a prince from <b>Pegu</b> (Bago, Burma), under the Arakan kingdom</dd>
+   <dt>1785</dt><dd>Burma conquers Arakan; <b>another wave</b> of families crosses over</dd>
+   <dt>Centuries ago</dt><dd><b>Mro</b> arrive from the Arakan hills; researchers suggest around the 16th century</dd>
+   <dt>Centuries ago</dt><dd><b>Bawm</b> trace their roots to the <b>Chin Hills</b> of Myanmar</dd>
+  </dl>
+  <div class="card r" style="--i:3;padding:12px">
+   <svg viewBox="0 0 540 480" width="100%" aria-label="Diagram of migration routes into Bandarban from the east and south-east">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#b06800"/></marker></defs>
+    <g fill="none" stroke="#b06800" stroke-width="5" stroke-dasharray="12 9" marker-end="url(#ah)"><path d="M420 120Q330 110 190 190"><animate attributeName="stroke-dashoffset" values="42;0" dur="1.6s" repeatCount="indefinite"/></path><path d="M300 380Q200 340 155 245"><animate attributeName="stroke-dashoffset" values="42;0" dur="1.6s" repeatCount="indefinite"/></path><path d="M440 350Q400 280 215 220"><animate attributeName="stroke-dashoffset" values="42;0" dur="1.6s" repeatCount="indefinite"/></path></g>
+    <circle cx="150" cy="210" r="58" fill="#0d7a62"/><text x="150" y="217" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">Bandarban</text>
+    <g fill="#122c27" font-size="23" font-weight="700" text-anchor="middle"><text x="430" y="92">Chin Hills</text><text x="445" y="385">Pegu (Bago)</text><text x="310" y="420">Arakan (Rakhine)</text></g>
+    <g fill="#c0392b" font-size="20" text-anchor="middle"><text x="270" y="40">China: not the starting point</text><text x="270" y="66">of any route in this history</text></g>
+    <text x="270" y="466" text-anchor="middle" font-size="16" fill="#33504a">Simplified diagram, not to scale</text>
+   </svg>
+  </div>
+ </div>
+ <div class="src r" style="--i:4">Sources: Htin (2015), Suvannabhumi 7(2); Banglapedia, “Marma, The”; The Daily Star (2006). Dates are approximate; historians debate details.</div>
+ <div class="sn" data-s="3">
+  <p>So how did they come here? <i>[point at the arrows]</i> The Marma are closely related to the Rakhine people of Arakan, now part of Myanmar. They moved between the sixteenth and eighteenth centuries, with another wave after Burma conquered Arakan in 1785. Their Bohmong royal family traces its line to a prince from Pegu, in Burma. Similarly, the Mro came from the Arakan hills, and the Bawm trace their roots to the Chin Hills. These routes do not begin in China. Historians debate some details, but these families were here long before Bangladesh was born.</p>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kick r">Science · What does DNA say?</div>
+ <h2 class="r" style="--i:1">Not a copy of China. <em>A mixture.</em></h2>
+ <div class="g g3">
+  <div class="card r" style="--i:2"><div class="big">60%+</div><p style="margin-top:14px">of the men tested carried paternal lineages (<b>O2, O3</b>) that the authors link to <b>Southeast Asia</b></p></div>
+  <div class="card r" style="--i:3"><div class="big">Indian too</div><p style="margin-top:14px">They carried <b>substantially more mainland Indian ancestry</b> than related groups in Northeast India</p></div>
+  <div class="card r" style="--i:4"><div class="big">Us too</div><p style="margin-top:14px">A related study found <b>East Asian as well as Indian</b> ancestry in the large non-tribal Bangladeshi groups</p></div>
+ </div>
+ <div class="card r" style="--i:5;margin-top:28px;border-color:var(--gold)">
+  <p style="font-size:31px;color:var(--ink);text-align:center">Shared <b>ancient Asian ancestry</b> is real. It is <b>not</b> the same as being Chinese.</p>
+ </div>
+ <div class="src r" style="--i:6">Sources: Gazi et al. (2013), PLOS ONE, tested Chakma, Marma and Tripura people (not every Bandarban community); Sultana et al. (2015), study of 11 groups in Bangladesh.</div>
+ <div class="sn" data-s="3">
+  <p>What about science? A 2013 study in PLOS ONE tested Chakma, Marma and Tripura people. Over sixty percent of the men carried paternal lines linked to Southeast Asia. So yes, there is ancient East Asian ancestry. However, they also carried considerable Indian ancestry. And here is the surprise: related research found East Asian ancestry in Bengalis too. <i>[pause]</i> Distant ancestors do not decide anyone’s nationality.</p>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kick r">Our verdict</div>
+ <h2 class="r" style="--i:1">Are they Chinese? &nbsp;<span class="stamp">NO</span></h2>
+ <div class="g g3" style="margin-top:14px">
+  <div class="card r" style="--i:2"><div class="num">1</div><h3>History</h3><p>Their known routes run through <b>Arakan, Burma and the Chin Hills</b>, centuries ago.</p></div>
+  <div class="card r" style="--i:3"><div class="num">2</div><h3>Identity</h3><p>They are <b>Marma, Mro, Bawm</b> and more, each with its own language and culture.</p></div>
+  <div class="card r" style="--i:4"><div class="num">3</div><h3>Citizenship</h3><p>They are <b>Bangladeshi citizens</b>. The Constitution (Art. 23A) tells the state to protect their cultures.</p></div>
+ </div>
+ <div class="card r" style="--i:5;margin-top:28px">
+  <p><b>The honest nuance:</b> some similar features and very old ancestral and language links explain <i>why</i> the idea appears. They do <b>not</b> make it true.</p>
+ </div>
+ <div class="src r" style="--i:6">Source: Constitution of the People’s Republic of Bangladesh, Articles 23A and 28.</div>
+ <div class="sn" data-s="3">
+  <p>Therefore, are they Chinese? <b>No.</b> <i>[pause]</i> History points to Arakan, Burma and the Chin Hills. Identity tells us they are Marma, Mro, Bawm and other peoples. And by citizenship, they are Bangladeshis, whose cultures our Constitution, in Article 23A, asks the state to protect.</p>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kick r">Why it matters</div>
+ <h2 class="r" style="--i:1">A label can make a citizen feel <em>like a stranger</em></h2>
+ <div class="g g3">
+  <div class="card r" style="--i:2"><h3>Instead of mocking</h3><p>Drop “ching chong”, even as a joke, and <b>speak up</b> when friends use it.</p></div>
+  <div class="card r" style="--i:3"><h3>Instead of guessing</h3><p>Ask politely, <b>“Which community are you from?”</b> and use that name.</p></div>
+  <div class="card r" style="--i:4"><h3>Instead of only sightseeing</h3><p>When you visit, <b>ask before taking photos</b>, respect homes and temples, and buy local.</p></div>
+ </div>
+ <div class="sn" data-s="3">
+  <p>Why does this matter? A label can make a citizen feel like a stranger at home. So stop using the slur, and speak up when others do. Ask people which community they belong to. And when you visit, respect their homes, temples and privacy.</p>
+ </div>
+</section>
+
+<section class="slide center">
+ <div class="kick r">In conclusion</div>
+ <h2 class="r" style="--i:1;font-size:72px">See the person, <em>not the label</em></h2>
+ <div class="g g3 r" style="--i:2;text-align:left;margin-top:10px">
+  <div class="card"><h3>The land</h3><p>High hills, two rivers and monsoon clouds in the south-east.</p></div>
+  <div class="card"><h3>The life</h3><p>Many peoples, with their own festivals, heroes and food.</p></div>
+  <div class="card"><h3>The truth</h3><p>Not Chinese. Marma, Mro, Bawm and more, and Bangladeshi.</p></div>
+ </div>
+ <div class="sn" data-s="3">
+  <p>To sum up, we saw the land, with its high hills and rivers; the life, with its peoples, festivals and food; and the truth: they are not Chinese. So next time, do not ask, “Are you from China?” Ask, “Tell me about your home.” <i>[pause]</i></p>
+ </div>
+</section>
+
+<section class="slide center">
+ <h1 class="r">Thank you</h1>
+ <div class="tagline r" style="--i:1">Any questions?</div>
+ <div class="team r" style="--i:2" id="team2"></div>
+ <div class="sn" data-s="3">
+  <p>Thank you for listening. We are happy to take one or two questions.</p>
+  <p><i>LIKELY QUESTIONS</i></p>
+  <p><b>“Are they from Myanmar, then?”</b> Many have historical roots in areas that are now Myanmar, but their families have lived here for generations or centuries, and they are Bangladeshi citizens.</p>
+  <p><b>“Does DNA prove they are not Chinese?”</b> DNA cannot decide nationality or identity. It shows mixed ancestry, including old East Asian lines.</p>
+  <p><b>“Do all hill people share one history?”</b> No. Each community has its own, and some details are still debated.</p>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kick r">References</div>
+ <div class="refs r" style="--i:1">
+  <p>Bangladesh Bureau of Statistics. (2022). <i>Population and Housing Census 2022: District report, Bandarban</i>.</p>
+  <p>Banglapedia. (n.d.). <i>Bandarban District</i>. https://en.banglapedia.org/index.php/Bandarban_District</p>
+  <p>Banglapedia. (n.d.). <i>Chittagong Hill Tracts</i>. https://en.banglapedia.org/index.php/Chittagong_Hill_Tracts</p>
+  <p>Banglapedia. (n.d.). <i>Marma, The</i>. https://en.banglapedia.org/index.php/Marma,_The</p>
+  <p>Banglapedia. (n.d.). <i>Bawm, The</i>; <i>Mru, The</i>. https://en.banglapedia.org</p>
+  <p>Bandarban District Portal. (n.d.). <i>District branding</i>. https://bandarban.gov.bd</p>
+  <p>bdnews24.com. (2026, February 21). Report on the Mro script. https://bdnews24.com/bangladesh/a0104a736562</p>
+  <p>Constitution of the People’s Republic of Bangladesh, arts. 23A, 28. http://bdlaws.minlaw.gov.bd/act-367.html</p>
+  <p>Gazi, N. N., Tamang, R., Singh, V. K., et al. (2013). Genetic structure of Tibeto-Burman populations of Bangladesh. <i>PLOS ONE, 8</i>(10), e75064. https://doi.org/10.1371/journal.pone.0075064</p>
+    <p>Htin, K. M. (2015). The Marma from Bangladesh: A “de-Arakanized” community in Chittagong Hill Tracts. <i>Suvannabhumi, 7</i>(2), 133–153.</p>
+  <p>Rofi, I. B., Eshita, M. M., Chakma, A., Ahmed, M. S., Haque, S. M. T., &amp; Noor, J. (2025). The good, the bad and the ugly. <i>Proceedings of CHI 2025</i>. https://doi.org/10.1145/3706598.3713268</p>
+  <p>Sultana, G. N. N., Sharif, M. I., Asaduzzaman, M., et al. (2015). Evaluating the genetic impact of South and Southeast Asia on the peopling of Bangladesh. <i>Legal Medicine</i>.</p>
+  <p>The Business Standard. (n.d.). <i>Three must-visit sites in Bandarban</i>. https://www.tbsnews.net/node/162859</p>
+  <p>UNB. (n.d.). <i>Bandarban tourist spots</i>. https://unb.com.bd</p>
+  <p>Bandarban Hill District Council. (n.d.). <i>Tourist spots</i>. https://bhdc.portal.gov.bd</p>
+  <p>The Daily Star. (2006, August 4). Exhibition feature on the Mro. https://archive.thedailystar.net/magazine/2006/08/04/exhibition.htm</p>
+  <p>The Daily Star. (2014). <i>Adivasi war hero UK Ching no more</i>. https://www.thedailystar.net/adivasi-war-hero-uk-ching-no-more-34943</p>
+  <p>The Daily Star. (n.d.). <i>Golden Temple opens for tourists</i>. https://thedailystar.net/node/1315864</p>
+  <p>Dhaka Tribune. (n.d.). <i>Exploring flavours from the hill tracts</i>. https://www.dhakatribune.com/amp/business/366836</p>
+  <p>The Financial Express. (n.d.). Traditional dishes of hill communities. https://thefinancialexpress.com.bd</p>
+  <p>Wikipedia. (n.d.). <i>Marma people; Mru people; Bawm people; Rajpunyah; Saka Haphong</i>. https://en.wikipedia.org</p>
+ </div>
+ <div class="src r" style="--i:2">All illustrations, maps, background animation and music are original, made for this presentation.</div>
+</section>
+</div>
+
+<div id="notes"></div>
+<div id="ui">
+ <button id="pv" title="Previous (←)">‹</button><span id="count"></span><button id="nx" title="Next (→)">›</button>
+ <button id="mus">♫ Music: off</button><input type="range" id="vol" min="0" max="100" value="30" aria-label="Music volume">
+ <label>Own song<input type="file" id="song" accept="audio/*" hidden></label>
+ <button id="bx">Boxes: 40% (O)</button><button id="nt">Script (N)</button><button id="fs">Full screen (F)</button><span id="clock">0:00</span>
+</div>
+
+<script>
+/* ===== EDIT GROUP MEMBERS HERE ===== */
+const TEAM=[
+ {name:'Md. Azmine Amin Mormo',id:'2312318042',short:'Azmine'},
+ {name:'Md. Faisal Sheikh',id:'2311554642',short:'Faisal'},
+ {name:'Md Asiful Islam',id:'2211359042',short:'Asiful'}];
+
+const $=id=>document.getElementById(id);
+['team','team2'].forEach(t=>$(t).innerHTML=TEAM.map(m=>`<div><b>${m.name}</b><span>ID ${m.id}</span></div>`).join(''));
+document.querySelectorAll('[data-n]').forEach(e=>e.textContent=TEAM[e.dataset.n-1].short);
+const S=[...document.querySelectorAll('.slide')];
+S.forEach(s=>{const n=s.querySelector('.sn');if(n){const w=document.createElement('div');w.className='who';w.innerHTML='<i>Speaker '+n.dataset.s+'</i>'+TEAM[n.dataset.s-1].short;if(!s.classList.contains('title'))s.appendChild(w)}});
+
+/* ===== MAP (schematic, drawn from approximate coordinates) ===== */
+(function(){
+ const P=(lo,la)=>[(lo-87.7)*100+10,(26.75-la)*93+8];
+ const path=a=>'M'+a.map(c=>P(...c).map(v=>v.toFixed(1)).join(' ')).join('L')+'Z';
+ const bd=[[88.1,24.5],[88.0,24.9],[88.45,25.2],[88.15,25.8],[88.4,26.6],[88.9,26.25],[89.1,26.4],[89.75,26.15],[89.85,25.3],[90.4,25.15],[91.3,25.2],[92.0,25.18],[92.45,25.0],[92.2,24.5],[91.9,24.15],[91.35,24.1],[91.15,23.6],[91.35,23.0],[91.5,23.2],[91.75,23.4],[92.0,23.7],[92.35,23.7],[92.6,22.7],[92.6,21.95],[92.7,21.3],[92.2,21.3],[92.35,20.75],[92.0,21.45],[91.85,22.2],[91.45,22.7],[90.9,22.8],[90.6,22.1],[90.1,21.85],[89.5,21.75],[89.05,21.65],[88.95,22.2],[88.9,22.9],[88.6,23.2],[88.75,23.9],[88.1,24.5]];
+ const bn=[[92.07,22.18],[92.25,22.37],[92.42,22.2],[92.52,22.08],[92.68,21.95],[92.62,21.6],[92.68,21.3],[92.45,21.3],[92.2,21.3],[92.15,21.5],[92.07,21.8],[92.1,22.0]];
+ const [dx,dy]=P(90.41,23.81),[bx,by]=P(92.32,21.85);
+ $('map').innerHTML=`<path d="${path(bd)}" fill="#a6d4b9" stroke="#2c6b55" stroke-width="2" stroke-linejoin="round"/>
+ <path d="${path(bn)}" fill="#f0a63a" stroke="#8a4b00" stroke-width="2"><animate attributeName="fill" values="#f0a63a;#ffcf85;#f0a63a" dur="2.4s" repeatCount="indefinite"/></path>
+ <circle cx="${dx}" cy="${dy}" r="7" fill="#122c27"/><text x="${dx+14}" y="${dy+7}" fill="#122c27" font-size="21" font-weight="700">Dhaka</text>
+ <path d="M${dx+4} ${dy+8}L${bx-8} ${by-14}" stroke="#122c27" stroke-width="2" stroke-dasharray="6 7" fill="none"/>
+ <text x="${bx-60}" y="${by+62}" text-anchor="end" fill="#b06800" font-size="27" font-weight="800">Bandarban</text>
+ <path d="M${bx-55} ${by+52}L${bx-6} ${by+12}" stroke="#b06800" stroke-width="3"/>
+ <g fill="#33504a" font-size="19" font-weight="600"><text x="14" y="300">INDIA</text><text x="430" y="70">INDIA</text><text x="522" y="545">MYANMAR</text><text x="130" y="565">Bay of Bengal</text></g>
+ <g transform="translate(566 52)" fill="#122c27"><path d="M0-30L9 4L0-3L-9 4Z"/><text y="26" text-anchor="middle" font-size="18" font-weight="800">N</text></g>`;
+})();
+
+/* ===== BACKGROUND: a light, painterly flight through the Bandarban hills ===== */
+/* each slide gets its own camera: height, horizon, turn, tilt (deg), zoom, speed, side */
+const CAMS={
+ hero:  [5.2,.47, 0,   0,   1,   1.1, 0],
+ calm:  [4.4,.46, .10, 0,   1,   .7,  0],
+ aerial:[9.5,.33, .12, 0,   .95, 1.4, 0],
+ valley:[2.3,.53, 0,   0,   1.05,2.3, 0],
+ bankL: [3.4,.49,-.40,-3.5, 1,   1.8, 1.5],
+ bankR: [3.4,.49, .40, 3.5, 1,   1.8,-1.5],
+ tele:  [4.6,.50,-.06, 0,   1.9, 1.0, 0],
+ low:   [1.9,.56,-.16,-1.5, 1,   2.8, 0]};
+const ORDER=['hero','calm','aerial','aerial','valley','bankL','bankR','tele','low','bankL','calm','tele','aerial','bankR','hero','valley','calm','hero','aerial'];
+let target=CAMS.hero.slice(),cur=target.slice(),bgOn=true;
+
+const BG=(()=>{
+ const cv=$('bg'),c=cv.getContext('2d',{alpha:false});
+ const hsh=n=>{n=Math.sin(n*12.9898)*43758.5453;return n-Math.floor(n)};
+ const vn=(x,s)=>{const i=Math.floor(x),f=x-i,u=f*f*(3-2*f),a=hsh(i+s*157.31),b=hsh(i+1+s*157.31);return a+(b-a)*u};
+ const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+ const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ const river=z=>Math.sin(z*.05)*6+Math.sin(z*.019+1)*9;
+ const SP=1.15,FAR=62,AMP=4.3,TILE=1.7,NEAR=[76,131,90],HAZE=[204,222,230],MIST='rgb(243,247,247)';
+ function ridgeH(x,k,lod){
+  const s=k*1.618;let a=0,w=.56,fq=.085;
+  for(let o=0;o<4;o++){const n=1-Math.abs(vn(x*fq,s+o*7.13)*2-1);a+=w*n*n;w*=.5;fq*=2.07}
+  let h=AMP*a*(.1+.9*sm(.6,8.5,Math.abs(x-river(k*SP))));   /* a river valley to fly along */
+  if(lod>.01)h+=lod*.2*Math.sqrt(vn(x*3.4,s+3.3));            /* tree crowns on the skyline, when close */
+  return h}
+ function crownTile(){const o=document.createElement('canvas');o.width=o.height=256;const g=o.getContext('2d'),r=rng(77);
+  for(let j=0;j<150;j++){const x=r()*256,y=r()*256,rad=9+13*r();
+   for(const dx of[-256,0,256])for(const dy of[-256,0,256]){
+    g.fillStyle='rgba(18,58,36,.2)';g.beginPath();g.arc(x+dx+rad*.25,y+dy+rad*.3,rad,0,6.283);g.fill();
+    g.fillStyle='rgba(228,252,206,.17)';g.beginPath();g.arc(x+dx-rad*.25,y+dy-rad*.3,rad*.6,0,6.283);g.fill()}}
+  return o}
+ function cloud(seed){
+  const r=rng(seed),w=Math.round(260+280*r()),h=Math.round(w*.42),o=document.createElement('canvas');o.width=w;o.height=h;const g=o.getContext('2d');
+  for(let k=0;k<20;k++){const x=w*(.15+.7*r()),y=h*(.5+.25*r())-Math.sin(x/w*Math.PI)*h*.2,rad=h*(.16+.22*r());
+   const rg=g.createRadialGradient(x,y-rad*.25,0,x,y,rad);rg.addColorStop(0,'rgba(255,255,255,.85)');rg.addColorStop(.6,'rgba(255,255,255,.45)');rg.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=rg;g.beginPath();g.arc(x,y,rad,0,6.2832);g.fill()}
+  return{c:o,x:r(),y:.04+.26*r(),v:4+5*r()}}
+ const birds=Array.from({length:7},(_,k)=>({o:k*.021+Math.random()*.01,y:.1+Math.random()*.1,p:Math.random()*6}));
+ let R=1,Wd=0,Hd=0,camz=0,pat=null,clouds=[];
+ function size(){Wd=Math.max(2,Math.round(innerWidth*R));Hd=Math.max(2,Math.round(innerHeight*R));cv.width=Wd;cv.height=Hd;pat=c.createPattern(tile,'repeat')}
+ const tile=crownTile();clouds=[3,5,8,13,21,34].map(cloud);
+ function draw(dt,T,m){
+  const[H,hz,yaw,roll,zm,spd,side]=m;camz+=spd*dt;
+  const camx=river(camz+9)*.85+side*2.2,f=Wd*.8*zm,cx=Wd/2,cy=Hd*hz,pad=Wd*.08,cosY=Math.cos(yaw),sinY=Math.sin(yaw);
+  c.save();c.translate(cx,cy);c.rotate(roll*Math.PI/180);c.translate(-cx,-cy);
+  let g=c.createLinearGradient(0,cy-Hd*.8,0,cy);g.addColorStop(0,'rgb(128,184,229)');g.addColorStop(.72,'rgb(206,227,239)');g.addColorStop(1,'rgb(247,241,228)');
+  c.fillStyle=g;c.fillRect(-pad,-pad-Hd*.3,Wd+2*pad,Hd+2*pad+Hd*.6);
+  const sx=cx+f*Math.tan(Math.max(-1.2,Math.min(1.2,.42-yaw))),sy=cy-f*.24;
+  g=c.createRadialGradient(sx,sy,0,sx,sy,Hd*.75);g.addColorStop(0,'rgba(255,253,240,1)');g.addColorStop(.04,'rgba(255,248,226,.9)');g.addColorStop(.18,'rgba(255,240,210,.35)');g.addColorStop(1,'rgba(255,240,210,0)');
+  c.fillStyle=g;c.fillRect(-pad,-pad,Wd+2*pad,Hd+2*pad);
+  for(const cl of clouds){const w=cl.c.width*R*1.3,h=cl.c.height*R*1.3,span=Wd+2*pad+w,x=((cl.x*span+T*cl.v*R-yaw*f*.9)%span+span)%span-w-pad;c.drawImage(cl.c,x,cy-Hd*(.14+cl.y*1.25)-h*.5,w,h)}
+  c.strokeStyle='rgba(40,62,62,.55)';c.lineWidth=1.6*R;
+  birds.forEach(b=>{const x=((T*.018+b.o)%1.2-.1)*Wd,y=(b.y+Math.sin(T*.4+b.p)*.012)*Hd,fl=Math.sin(T*6+b.p)*5*R,q=8*R;c.beginPath();c.moveTo(x-q,y-fl);c.quadraticCurveTo(x-q*.35,y-q*.45,x,y);c.quadraticCurveTo(x+q*.35,y-q*.45,x+q,y-fl);c.stroke()});
+  const k0=Math.floor(camz/SP)+1,k1=k0+Math.ceil(FAR/SP),big=Wd>1500?1.3:1;
+  for(let k=k1;k>=k0;k--){
+   const dz=k*SP-camz,tc=dz/cosY;if(tc<.55)continue;
+   const a=sm(FAR,FAR-12,tc)*sm(.55,1.5,tc);if(a<.01)continue;
+   const st=Math.max(2,(tc>28?9:tc>12?5:3)*R*big),lod=1-sm(.05,.2,st*tc/f),n=Math.ceil((Wd+2*pad)/st);
+   c.beginPath();let minY=1e9,maxB=-1e9,first=true;
+   for(let i=0;i<=n;i++){const px=-pad+i*st,u=(px-cx)/f,dzr=cosY-u*sinY;if(dzr<.05)continue;
+    const t=dz/dzr,y=cy-(ridgeH(camx+t*(u*cosY+sinY),k,lod)-H)*f/t;
+    first?(c.moveTo(px,y),first=false):c.lineTo(px,y);if(y<minY)minY=y;const b=cy+(H+3)*f/t;if(b>maxB)maxB=b}
+   if(first)continue;
+   const base=tc<10?Hd+pad*3:Math.min(Hd+pad*3,maxB);c.lineTo(-pad+n*st,base);c.lineTo(-pad,base);c.closePath();
+   const q=1-Math.exp(-tc/15),col=NEAR.map((v,i)=>v+(HAZE[i]-v)*q|0),rim=col.map(v=>Math.min(255,v+24*(1-q)+6|0));
+   g=c.createLinearGradient(0,minY,0,Math.max(minY+20,Math.min(base,minY+(maxB-minY)*.95)));
+   g.addColorStop(0,`rgb(${rim})`);g.addColorStop(.2,`rgb(${col})`);g.addColorStop(1,MIST);
+   c.globalAlpha=a;c.fillStyle=g;c.fill();
+   if(tc<13&&pat){const pa=sm(13,6,tc)*.6,wa=Math.floor(camx/TILE)*TILE,xc=(wa-camx)*cosY-dz*sinY,zc=(wa-camx)*sinY+dz*cosY;   /* forest texture */
+    if(pa>.01&&zc>.3){try{const sc=f/zc*TILE/256;pat.setTransform(new DOMMatrix([sc,0,0,sc,cx+f*xc/zc,cy+H*f/zc]));c.globalAlpha=a*pa;c.fillStyle=pat;c.fill()}catch(e){}}}
+   if(hsh(k*3.7)<.33){const wx=river(k*SP)+(hsh(k*5.3)-.5)*16,wy=1.1+hsh(k*9.1)*2.2,xc=(wx-camx)*cosY-dz*sinY,zc=(wx-camx)*sinY+dz*cosY;  /* low clouds we fly past */
+    if(zc>.4){const sp=clouds[k%clouds.length].c,w=6.5*f/zc,h=w*sp.height/sp.width,x=cx+f*xc/zc-w/2,y=cy-(wy-H)*f/zc-h*.55,ca=a*sm(.8,4,zc)*.8;
+     if(ca>.01&&x<Wd+pad&&x+w>-pad){c.globalAlpha=ca;c.drawImage(sp,x,y,w,h)}}}
+   c.globalAlpha=1}
+  c.restore()}
+ let acc=0,cnt=0;
+ return{size,draw,perf(dt){if(R<=.55)return;acc+=dt;cnt++;if(cnt===90){if(acc/cnt>1/24){R=Math.max(.55,R*.8);size()}acc=cnt=0}}};
+})();
+BG.size();let rsz;addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(BG.size,200)});
+let last=performance.now(),T=0;
+function loop(now){requestAnimationFrame(loop);if(now-last<14)return;const dt=Math.min(.05,(now-last)/1000);last=now;
+ const k=1-Math.pow(.42,dt);cur=cur.map((v,i)=>v+(target[i]-v)*k);
+ if(bgOn)T+=dt;BG.draw(bgOn?dt:0,T,cur);BG.perf(dt)}
+requestAnimationFrame(loop);
+
+/* ===== MUSIC: original, generated live (soft pad, bamboo-style flute, stream) ===== */
+let AC=null,master,wet,musicOn=false,timer=null,nextT=0,bar=0,own=null,wantMusic=true;
+const vol=()=>$('vol').value/100;
+function initAudio(){
+ AC=new (window.AudioContext||window.webkitAudioContext)();
+ master=AC.createGain();master.gain.value=0;master.connect(AC.destination);
+ const len=AC.sampleRate*3,ir=AC.createBuffer(2,len,AC.sampleRate);
+ for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)}
+ const rv=AC.createConvolver();rv.buffer=ir;wet=AC.createGain();wet.gain.value=.55;wet.connect(rv);rv.connect(master);
+ /* stream */
+ const nb=AC.createBuffer(1,AC.sampleRate*4,AC.sampleRate),nd=nb.getChannelData(0);let v=0;for(let i=0;i<nd.length;i++){v=(v+(Math.random()*2-1)*.02)/1.02;nd[i]=v*3}
+ const ns=AC.createBufferSource();ns.buffer=nb;ns.loop=true;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=700;const ng=AC.createGain();ng.gain.value=.055;ns.connect(lp).connect(ng).connect(master);ns.start();
+}
+function tone(freq,t,dur,gain,type,attack,vib){
+ const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);
+ if(vib){const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=4.6;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(freq*.007,t+dur*.7);l.connect(lg).connect(o.frequency);l.start(t);l.stop(t+dur+.1)}
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(gain,t+attack);g.gain.setValueAtTime(gain,t+Math.max(attack,dur*.65));g.gain.linearRampToValueAtTime(0,t+dur);
+ o.connect(g);g.connect(master);g.connect(wet);o.start(t);o.stop(t+dur+.1);
+}
+const PAD=[[146.83,220,293.66],[123.47,185,293.66],[98,196,293.66],[110,220,329.63]];
+const MEL=[[587.33,0,659.25,739.99],[880,739.99,0,659.25],[587.33,493.88,0,440],[493.88,587.33,659.25,0],[739.99,0,880,987.77],[880,0,739.99,659.25],[587.33,0,493.88,587.33],[659.25,0,587.33,0]];
+function schedule(){
+ while(nextT<AC.currentTime+1.5){
+  const L=6.4;PAD[bar%4].forEach((f,i)=>{tone(f,nextT,L+1.6,i?.045:.07,'sine',2.2);tone(f*1.003,nextT,L+1.6,.012,'triangle',2.6)});
+  MEL[bar%8].forEach((f,i)=>{if(f){const t=nextT+i*1.6+.05;tone(f,t,1.9,.085,'sine',.22,true);tone(f*2,t,1.6,.008,'sine',.3)}});
+  if(bar%3===1)for(let i=0;i<3;i++)tone(2300+Math.random()*700,nextT+2.4+i*.16,.09,.012,'sine',.01);
+  nextT+=L;bar++;}
+}
+function applyVol(){if(own){own.volume=musicOn?vol()*.35:0}else if(AC){master.gain.cancelScheduledValues(AC.currentTime);master.gain.setTargetAtTime(musicOn?vol():0,AC.currentTime,.5)}}
+function setMusic(on){
+ musicOn=on;
+ try{
+  if(own){on?own.play().catch(()=>{}):own.pause()}
+  else if(on){if(!AC)initAudio();AC.resume();if(!timer){nextT=AC.currentTime+.1;schedule();timer=setInterval(schedule,400)}}
+  applyVol();
+ }catch(e){console.warn(e)}
+ $('mus').textContent='♫ Music: '+(on?'on':'off')+' (M)';
+}
+$('mus').onclick=()=>{wantMusic=false;setMusic(!musicOn)};
+$('vol').oninput=applyVol;
+$('song').onchange=e=>{const f=e.target.files[0];if(!f)return;if(AC&&timer){clearInterval(timer);timer=null;AC.suspend()}if(own)own.pause();own=new Audio(URL.createObjectURL(f));own.loop=true;wantMusic=false;setMusic(true)};
+/* browsers only allow sound after a click or key press */
+function firstGesture(e){if(!wantMusic)return;if(e.target&&e.target.closest&&e.target.closest('#ui #mus,#ui label'))return;if(e.key==='m'||e.key==='M')return;wantMusic=false;setMusic(true)}
+addEventListener('pointerdown',firstGesture);addEventListener('keydown',firstGesture);
+
+/* ===== NAVIGATION ===== */
+let cur_i=0,t0=null;
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);$('stage').style.transform=`scale(${s}) translate(-50%,-50%)`}
+addEventListener('resize',fit);fit();
+function notes(){const sn=S[cur_i].querySelector('.sn');$('notes').innerHTML='<h4>Slide '+(cur_i+1)+(sn?' · Speaker '+sn.dataset.s+' · '+TEAM[sn.dataset.s-1].short:'')+'</h4>'+(sn?sn.innerHTML:'<p>No script for this slide.</p>')}
+function go(n){
+ cur_i=Math.max(0,Math.min(S.length-1,n));
+ S.forEach((s,k)=>s.classList.toggle('on',k===cur_i));
+ target=CAMS[ORDER[cur_i]].slice();
+ $('bar').style.width=(cur_i+1)/S.length*100+'%';$('count').textContent=(cur_i+1)+' / '+S.length;
+ if(cur_i>0&&!t0)t0=Date.now();notes();
+ try{history.replaceState(null,'','#s'+(cur_i+1))}catch(e){}
+}
+setInterval(()=>{const s=t0?(Date.now()-t0)/1000|0:0;$('clock').textContent=(s/60|0)+':'+String(s%60).padStart(2,'0')},500);
+const full=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+const OPS=[.4,.75,0];let opi=0;try{opi=(+localStorage.getItem('bb-op2'))||0}catch(e){}
+function setOp(n){opi=(n+3)%3;document.documentElement.style.setProperty('--op',OPS[opi]);$('bx').textContent='Boxes: '+['40%','75%','off'][opi]+' (O)';try{localStorage.setItem('bb-op2',opi)}catch(e){}}
+setOp(opi);$('bx').onclick=()=>setOp(opi+1);
+$('nx').onclick=()=>go(cur_i+1);$('pv').onclick=()=>go(cur_i-1);$('fs').onclick=full;$('nt').onclick=()=>$('notes').classList.toggle('on');
+document.querySelectorAll('#ui button,#ui input').forEach(b=>b.addEventListener('click',()=>b.blur()));
+addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();
+ if(['arrowright','pagedown',' ','enter','arrowdown'].includes(k)){e.preventDefault();go(cur_i+1)}
+ else if(['arrowleft','pageup','arrowup','backspace'].includes(k)){e.preventDefault();go(cur_i-1)}
+ else if(k==='home')go(0);else if(k==='end')go(S.length-1);
+ else if(k==='n')$('notes').classList.toggle('on');else if(k==='f')full();
+ else if(k==='m'){wantMusic=false;setMusic(!musicOn)}
+ else if(k==='o')setOp(opi+1);else if(k==='t'){t0=Date.now()}else if(k==='b')bgOn=!bgOn;
+});
+let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur_i+(d<0?1:-1))});
+go((parseInt(location.hash.slice(2))||1)-1);cur=target.slice();
+</script>
+</body>
+</html>
