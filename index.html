@@ -88,7 +88,7 @@ svg{text-shadow:none}svg text{font-family:var(--sans)}
 .vside figcaption{position:absolute;left:50%;bottom:10vh;transform:translateX(-50%);font:700 clamp(14px,1.7vw,30px) var(--serif);background:rgba(255,255,255,.9);color:var(--ink);padding:.35em 1.1em;border-radius:99px;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .vcard{background:rgba(255,255,255,.86);border-radius:22px;padding:26px 32px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 14px 40px rgba(0,0,0,.25)}
 .vs .who,.vs .next,.vs .src{background:rgba(255,255,255,.9)}
-.vriver{justify-content:flex-end;align-items:flex-end;padding:0 56px 46px}
+.vriver{justify-content:flex-end;align-items:flex-end;padding:0 26px 22px;right:calc(-1*var(--gx,0px));bottom:calc(-1*var(--gy,0px))}  /* reach the real screen corner, past any letterbox */
 .vriver .vcard{width:540px;padding:20px 26px;border-radius:18px}
 .vriver .kick{font-size:15px;gap:12px;margin-bottom:8px}
 .vriver .kick::before{width:50px;height:9px}
@@ -664,7 +664,8 @@ addEventListener('pointerdown',firstGesture);addEventListener('keydown',firstGes
 
 /* ===== NAVIGATION ===== */
 let cur_i=0,t0=null;
-function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);$('stage').style.transform=`scale(${s}) translate(-50%,-50%)`}
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900),st=$('stage').style;st.transform=`scale(${s}) translate(-50%,-50%)`;
+ st.setProperty('--gx',Math.max(0,(innerWidth/s-1600)/2)+'px');st.setProperty('--gy',Math.max(0,(innerHeight/s-900)/2)+'px')}
 addEventListener('resize',fit);fit();
 function notes(){const sn=S[cur_i].querySelector('.sn');$('notes').innerHTML='<h4>Slide '+(cur_i+1)+(sn?' · Speaker '+sn.dataset.s+' · '+TEAM[sn.dataset.s-1].short:'')+'</h4>'+(sn?sn.innerHTML:'<p>No script for this slide.</p>')}
 /* videos play (looping) only while their slide is open; full-screen ones also pause the canvas behind them */
