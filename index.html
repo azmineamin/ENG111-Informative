@@ -120,14 +120,14 @@ svg{text-shadow:none}svg text{font-family:var(--sans)}
 <canvas id="bg"></canvas><div id="veil"></div><div id="bar"></div>
 <div id="vids">
  <figure class="vfull vwash" data-for="aerial"><video src="media/aerial.mp4" muted loop playsinline preload="auto"></video></figure>
- <video class="vfull" data-for="tazingdong" src="media/tazingdong.mp4" muted loop playsinline preload="auto"></video>
- <video class="vfull" data-for="keokradong" src="media/keokradong.mp4" muted loop playsinline preload="auto"></video>
- <video class="vfull" data-for="saka_haphong" src="media/saka_haphong.mp4" muted loop playsinline preload="auto"></video>
- <video class="vfull" data-for="sangu" src="media/sangu.mp4" muted loop playsinline preload="auto"></video>
- <video class="vfull" data-for="matamuhuri" src="media/matamuhuri.mp4" muted loop playsinline preload="auto"></video>
- <figure class="vside vl" data-for="food"><video src="media/mundi.mp4" muted loop playsinline preload="auto"></video><figcaption>Mundi</figcaption></figure>
- <figure class="vside vm" data-for="food"><video src="media/nappi.mp4" muted loop playsinline preload="auto"></video><figcaption>Nappi</figcaption></figure>
- <figure class="vside vr" data-for="food"><video src="media/bamboo_chicken.mp4" muted loop playsinline preload="auto"></video><figcaption>Bamboo chicken</figcaption></figure>
+ <video class="vfull" data-for="tazingdong" src="media/tazingdong.mp4" muted loop playsinline preload="metadata"></video>
+ <video class="vfull" data-for="keokradong" src="media/keokradong.mp4" muted loop playsinline preload="metadata"></video>
+ <video class="vfull" data-for="saka_haphong" src="media/saka_haphong.mp4" muted loop playsinline preload="metadata"></video>
+ <video class="vfull" data-for="sangu" src="media/sangu.mp4" muted loop playsinline preload="metadata"></video>
+ <video class="vfull" data-for="matamuhuri" src="media/matamuhuri.mp4" muted loop playsinline preload="metadata"></video>
+ <figure class="vside vl" data-for="food"><video src="media/mundi.mp4" muted loop playsinline preload="metadata"></video><figcaption>Mundi</figcaption></figure>
+ <figure class="vside vm" data-for="food"><video src="media/nappi.mp4" muted loop playsinline preload="metadata"></video><figcaption>Nappi</figcaption></figure>
+ <figure class="vside vr" data-for="food"><video src="media/bamboo_chicken.mp4" muted loop playsinline preload="metadata"></video><figcaption>Bamboo chicken</figcaption></figure>
 </div>
 <div id="stage">
 
@@ -711,11 +711,14 @@ function videos(id){
  });
  clearTimeout(bgHideT);bgHidden=false;if(full)bgHideT=setTimeout(()=>bgHidden=true,900);
 }
+function preloadNext(){const n=S[cur_i+1];if(!n||!n.dataset.video)return;
+ document.querySelectorAll('#vids>[data-for="'+n.dataset.video+'"]').forEach(el=>{const v=el.tagName==='VIDEO'?el:el.querySelector('video');if(v.preload!=='auto'){v.preload='auto';v.load()}})}
+
 function go(n){
  cur_i=Math.max(0,Math.min(S.length-1,n));
  S.forEach((s,k)=>s.classList.toggle('on',k===cur_i));
  target=CAMS[ORDER[cur_i]||'calm'].slice();
- videos(S[cur_i].dataset.video);
+ videos(S[cur_i].dataset.video);preloadNext();
  $('bar').style.width=(cur_i+1)/S.length*100+'%';$('count').textContent=(cur_i+1)+' / '+S.length;
  if(cur_i>0&&!t0)t0=Date.now();notes();
  try{history.replaceState(null,'','#s'+(cur_i+1))}catch(e){}
