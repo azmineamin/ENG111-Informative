@@ -107,6 +107,7 @@ svg{text-shadow:none}svg text{font-family:var(--sans)}
 .vmini .vcard{width:auto;max-width:470px;padding:16px 24px}
 .vmini h2{font-size:42px;margin-bottom:4px}
 .vmini p{font-size:19px;line-height:1.35;color:var(--ink)}
+.vplace h2{font-size:56px;margin:0}
 .vriver .next{position:static;margin-top:10px;font-size:18px;padding:8px 18px}
 .vfood{padding:0;justify-content:space-between;align-items:center}
 .foodhead{margin-top:34px;text-align:center;background:rgba(255,255,255,.88);border-radius:18px;padding:12px 34px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
@@ -123,6 +124,7 @@ svg{text-shadow:none}svg text{font-family:var(--sans)}
  <video class="vfull" data-for="tazingdong" src="media/tazingdong.mp4" muted loop playsinline preload="metadata"></video>
  <video class="vfull" data-for="keokradong" src="media/keokradong.mp4" muted loop playsinline preload="metadata"></video>
  <video class="vfull" data-for="saka_haphong" src="media/saka_haphong.mp4" muted loop playsinline preload="metadata"></video>
+ <video class="vfull" data-for="sungsangpara" src="media/sungsangpara.mp4" muted loop playsinline preload="metadata"></video>
  <video class="vfull" data-for="sangu" src="media/sangu.mp4" muted loop playsinline preload="metadata"></video>
  <video class="vfull" data-for="matamuhuri" src="media/matamuhuri.mp4" muted loop playsinline preload="metadata"></video>
  <figure class="vside vl" data-for="food"><video src="media/mundi.mp4" muted loop playsinline preload="metadata"></video><figcaption>Mundi</figcaption></figure>
@@ -374,9 +376,16 @@ svg{text-shadow:none}svg text{font-family:var(--sans)}
 
 <section class="slide vs vfood" data-video="food">
  <div class="foodhead r"><div class="kick">Local food</div><h2>Taste <em>the hills</em></h2><div class="fsrc">Sources: Dhaka Tribune; The Financial Express; The Business Standard. Videos: supplied clips; bamboo chicken by FILMIGO.</div></div>
- <div class="next r" style="--i:6">Up next <i>→ <span data-n="3"></span></i></div>
  <div class="sn" data-s="2">
   <p>And no journey is complete without food. In Bandarban town, you should try mundi, a Marma soup made with handmade rice noodles. <i>[point left]</i> Here you can see bowls of it being served. There is also bamboo chicken. <i>[point right]</i> The chicken and spices are packed inside a bamboo tube and cooked over fire, which gives it a smoky smell. Finally, <i>[point to the middle]</i> there is nappi, a fermented fish or shrimp paste that adds a strong, salty flavour.</p>
+ </div>
+</section>
+
+<section class="slide vs vriver vmini vplace" data-video="sungsangpara">
+ <div class="vcard r"><h2><em>Bandarban</em></h2></div>
+ <div class="next r" style="--i:2">Up next <i>→ <span data-n="3"></span></i></div>
+ <div class="sn" data-s="2">
+  <p><i>[let the video play for a few seconds]</i> These are the roads around Sungsangpara, high in the hills of Bandarban.</p>
   <p>So, they have their own languages, festivals, heroes and food, all rooted here. Why, then, do so many people still call them Chinese? <span data-n="3"></span> will answer that question.</p>
  </div>
 </section>
@@ -573,7 +582,7 @@ const CAMS={
  bankR: [3.4,.49, .40, 3.5, 1,   1.8,-1.5],
  tele:  [4.6,.50,-.06, 0,   1.9, 1.0, 0],
  low:   [1.9,.56,-.16,-1.5, 1,   2.8, 0]};
-const ORDER=['hero','aerial','aerial','tele','tele','tele','valley','low','valley','bankL','bankR','tele','low','bankL','calm','tele','aerial','bankR','hero','valley','calm','hero','aerial'];
+const ORDER=['hero','aerial','aerial','tele','tele','tele','valley','low','valley','bankL','bankR','tele','low','bankL','calm','calm','tele','aerial','bankR','hero','valley','calm','hero','aerial'];
 let target=CAMS.hero.slice(),cur=target.slice(),bgOn=true,bgHidden=false,bgHideT=null;
 
 const BG=(()=>{
