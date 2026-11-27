@@ -78,6 +78,11 @@ svg{text-shadow:none}svg text{font-family:var(--sans)}
 #notes p{font-size:17px;line-height:1.58;margin-bottom:12px;color:#1b302c}
 #notes p i{color:var(--jade);font-style:normal;font-size:13px}
 .sn{display:none}
+.mapbox{position:relative;padding:8px;height:610px;aspect-ratio:318.75/433.12;box-sizing:content-box}
+.mapbox img,.mapbox svg{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);border-radius:12px}
+.ml text{font:700 13px var(--sans);fill:#122c27;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.ml .mb{font-size:19px;font-weight:800;fill:#8a1520}
+.ml .mc{font-size:11px;letter-spacing:.12em;fill:#33504a}
 /* ===== VIDEO SLIDES: videos sit in a fixed layer so they reach the screen edges ===== */
 #vids>*{position:fixed;margin:0;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s;pointer-events:none}
 #vids>.show{opacity:1;visibility:visible}
@@ -148,8 +153,21 @@ svg{text-shadow:none}svg text{font-family:var(--sans)}
 <section class="slide">
  <div class="kick r">Geography · Location</div>
  <h2 class="r" style="--i:1">The south-eastern <em>corner</em></h2>
- <div style="display:grid;grid-template-columns:640px 1fr;gap:50px;align-items:center">
-  <div class="card r" style="--i:2;padding:10px"><svg id="map" viewBox="0 0 620 580" width="100%" height="580" role="img" aria-label="Schematic map of Bangladesh showing Bandarban in the south-east"></svg></div>
+ <div style="display:grid;grid-template-columns:auto 1fr;gap:50px;align-items:center">
+  <div class="card r mapbox" style="--i:2">
+   <img src="media/bandarban_map.svg" alt="Map of Bangladesh's districts with Bandarban District highlighted in red, in the far south-east">
+   <svg viewBox="0 0 318.74566 433.12107" aria-hidden="true">
+    <g class="ml">
+     <circle cx="163" cy="211" r="3.2" fill="#122c27" stroke="#fff" stroke-width="1"/><text x="169" y="215">Dhaka</text>
+     <path d="M246 384L274 356" stroke="#8a1520" stroke-width="1.6" fill="none"/>
+     <text x="246" y="398" text-anchor="end" class="mb">Bandarban</text>
+     <text x="199" y="62" class="mc">INDIA</text>
+     <text x="310" y="345" class="mc" text-anchor="middle" transform="rotate(90 310 345)">MYANMAR</text>
+     <text x="82" y="405" class="mc" text-anchor="middle" style="fill:#2a6f8f">Bay of Bengal</text>
+     <g transform="translate(298 28)"><path d="M0-14L5 3L0-1L-5 3Z" fill="#122c27"/><text y="15" text-anchor="middle" style="font-size:11px">N</text></g>
+    </g>
+   </svg>
+  </div>
   <div class="g">
    <div class="g g2">
     <div class="card r" style="--i:3"><div class="big">4,479</div><p>square kilometres</p></div>
@@ -164,7 +182,7 @@ svg{text-shadow:none}svg text{font-family:var(--sans)}
    </ul></div>
   </div>
  </div>
- <div class="src r" style="--i:6">Sources: Banglapedia, “Bandarban District”; BBS Population and Housing Census 2022. Map: original schematic, not to scale.</div>
+ <div class="src r" style="--i:6">Sources: Banglapedia, “Bandarban District”; BBS Population and Housing Census 2022. Map: Wikimedia Commons, district locator map of Bangladesh.</div>
  <div class="sn" data-s="1">
   <p>Please look at the map. <i>[point]</i> Bandarban is in the far south-east of Bangladesh, in Chattogram Division. To its north is Rangamati. To its west are Chattogram and Cox’s Bazar. And to its south and east lies Myanmar. Please remember that neighbour, because it will matter later.</p>
   <p>According to Banglapedia, the district covers about four thousand four hundred and seventy-nine square kilometres. However, the 2022 census counted only about four lakh eighty-one thousand people. In other words, there is a lot of land and very few people. It has seven upazilas, and it became a district in 1981. It is one of the three hill districts of the Chittagong Hill Tracts, along with Rangamati and Khagrachhari.</p>
@@ -513,22 +531,6 @@ document.querySelectorAll('[data-n]').forEach(e=>e.textContent=TEAM[e.dataset.n-
 const S=[...document.querySelectorAll('.slide')];
 S.forEach(s=>{const n=s.querySelector('.sn');if(n){const w=document.createElement('div');w.className='who';w.innerHTML='<i>Speaker '+n.dataset.s+'</i>'+TEAM[n.dataset.s-1].short;if(!s.classList.contains('title'))s.appendChild(w)}});
 
-/* ===== MAP (schematic, drawn from approximate coordinates) ===== */
-(function(){
- const P=(lo,la)=>[(lo-87.7)*100+10,(26.75-la)*93+8];
- const path=a=>'M'+a.map(c=>P(...c).map(v=>v.toFixed(1)).join(' ')).join('L')+'Z';
- const bd=[[88.1,24.5],[88.0,24.9],[88.45,25.2],[88.15,25.8],[88.4,26.6],[88.9,26.25],[89.1,26.4],[89.75,26.15],[89.85,25.3],[90.4,25.15],[91.3,25.2],[92.0,25.18],[92.45,25.0],[92.2,24.5],[91.9,24.15],[91.35,24.1],[91.15,23.6],[91.35,23.0],[91.5,23.2],[91.75,23.4],[92.0,23.7],[92.35,23.7],[92.6,22.7],[92.6,21.95],[92.7,21.3],[92.2,21.3],[92.35,20.75],[92.0,21.45],[91.85,22.2],[91.45,22.7],[90.9,22.8],[90.6,22.1],[90.1,21.85],[89.5,21.75],[89.05,21.65],[88.95,22.2],[88.9,22.9],[88.6,23.2],[88.75,23.9],[88.1,24.5]];
- const bn=[[92.07,22.18],[92.25,22.37],[92.42,22.2],[92.52,22.08],[92.68,21.95],[92.62,21.6],[92.68,21.3],[92.45,21.3],[92.2,21.3],[92.15,21.5],[92.07,21.8],[92.1,22.0]];
- const [dx,dy]=P(90.41,23.81),[bx,by]=P(92.32,21.85);
- $('map').innerHTML=`<path d="${path(bd)}" fill="#a6d4b9" stroke="#2c6b55" stroke-width="2" stroke-linejoin="round"/>
- <path d="${path(bn)}" fill="#f0a63a" stroke="#8a4b00" stroke-width="2"><animate attributeName="fill" values="#f0a63a;#ffcf85;#f0a63a" dur="2.4s" repeatCount="indefinite"/></path>
- <circle cx="${dx}" cy="${dy}" r="7" fill="#122c27"/><text x="${dx+14}" y="${dy+7}" fill="#122c27" font-size="21" font-weight="700">Dhaka</text>
- <path d="M${dx+4} ${dy+8}L${bx-8} ${by-14}" stroke="#122c27" stroke-width="2" stroke-dasharray="6 7" fill="none"/>
- <text x="${bx-60}" y="${by+62}" text-anchor="end" fill="#b06800" font-size="27" font-weight="800">Bandarban</text>
- <path d="M${bx-55} ${by+52}L${bx-6} ${by+12}" stroke="#b06800" stroke-width="3"/>
- <g fill="#33504a" font-size="19" font-weight="600"><text x="14" y="300">INDIA</text><text x="430" y="70">INDIA</text><text x="522" y="545">MYANMAR</text><text x="130" y="565">Bay of Bengal</text></g>
- <g transform="translate(566 52)" fill="#122c27"><path d="M0-30L9 4L0-3L-9 4Z"/><text y="26" text-anchor="middle" font-size="18" font-weight="800">N</text></g>`;
-})();
 
 /* ===== BACKGROUND: a light, painterly flight through the Bandarban hills ===== */
 /* each slide gets its own camera: height, horizon, turn, tilt (deg), zoom, speed, side */
