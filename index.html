@@ -78,10 +78,39 @@ svg{text-shadow:none}svg text{font-family:var(--sans)}
 #notes p{font-size:17px;line-height:1.58;margin-bottom:12px;color:#1b302c}
 #notes p i{color:var(--jade);font-style:normal;font-size:13px}
 .sn{display:none}
+/* ===== VIDEO SLIDES: videos sit in a fixed layer so they reach the screen edges ===== */
+#vids>*{position:fixed;margin:0;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s;pointer-events:none}
+#vids>.show{opacity:1;visibility:visible}
+.vfull{inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.vside{top:0;bottom:0;width:28vw;background:#000}
+.vside video{width:100%;height:100%;object-fit:cover;display:block}
+.vl{left:0}.vr{right:0}
+.vside figcaption{position:absolute;left:50%;bottom:10vh;transform:translateX(-50%);font:700 clamp(14px,1.7vw,30px) var(--serif);background:rgba(255,255,255,.9);color:var(--ink);padding:.35em 1.1em;border-radius:99px;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.vcard{background:rgba(255,255,255,.86);border-radius:22px;padding:26px 32px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.vs .who,.vs .next,.vs .src{background:rgba(255,255,255,.9)}
+.vriver{justify-content:flex-end;padding-bottom:70px}
+.vriver .vcard{max-width:900px}
+.vriver h2{font-size:60px;margin-bottom:16px}
+.vriver li{font-size:26px}
+.vfood{padding:60px 478px 60px}
+.vfood h2{margin-bottom:20px}
+.foodlist{gap:16px}
+.foodlist .vcard{padding:18px 26px}
+.foodlist h3{font-size:32px;margin-bottom:4px}
+.foodlist p{font-size:23px;line-height:1.38}
+.arw{color:var(--gold);font-family:var(--sans)}
+.vfood .next{position:static;align-self:center;margin-top:14px}
+.vfood .src{font-size:15px}
 </style>
 </head>
 <body>
 <canvas id="bg"></canvas><div id="veil"></div><div id="bar"></div>
+<div id="vids">
+ <video class="vfull" data-for="sangu" src="media/sangu.mp4" muted loop playsinline preload="auto"></video>
+ <video class="vfull" data-for="matamuhuri" src="media/matamuhuri.mp4" muted loop playsinline preload="auto"></video>
+ <figure class="vside vl" data-for="food"><video src="media/mundi.mp4" muted loop playsinline preload="auto"></video><figcaption>Mundi</figcaption></figure>
+ <figure class="vside vr" data-for="food"><video src="media/bamboo_chicken.mp4" muted loop playsinline preload="auto"></video><figcaption>Bamboo chicken</figcaption></figure>
+</div>
 <div id="stage">
 
 <!-- ========== SPEAKER 1 ========== -->
@@ -91,17 +120,8 @@ svg{text-shadow:none}svg text{font-family:var(--sans)}
  <div class="tagline r" style="--i:2">Hills, rivers, many peoples, and one mistaken label</div>
  <div class="team r" style="--i:3" id="team"></div>
  <div class="sn" data-s="1">
-  <p>Good morning, everyone. <i>[smile, pause]</i> My name is <span data-n="1"></span>, and with me are <span data-n="2"></span> and <span data-n="3"></span>. Before we tell you our topic, I want you to imagine something.</p>
- </div>
-</section>
-
-<section class="slide center">
- <div class="kick r">Imagine this</div>
- <div class="quote r" style="--i:1">“Are you<br>from <em style="color:var(--gold)">China?</em>”</div>
- <p class="r plate" style="--i:3;max-width:1000px;margin-top:40px;font-size:32px;color:var(--ink)">You were born in Bangladesh. You hold a Bangladeshi passport.<br>Someone in your own country still asks you this.</p>
- <div class="sn" data-s="1">
-  <p>You are standing in a market in your own country. A stranger looks at your face, laughs, and asks, <b>“Are you from China?”</b> <i>[pause 3 seconds]</i></p>
-  <p>Many indigenous people from our hill districts hear this question. Some hear worse. Today we will take you to their home, Bandarban, and then we will ask one honest question: is there any truth in that label?</p>
+  <p>Good morning, everyone. <i>[smile, pause]</i> My name is <span data-n="1"></span>, and with me are <span data-n="2"></span> and <span data-n="3"></span>.</p>
+  <p>Many indigenous people from our hill districts are asked, in their own country, <b>“Are you from China?”</b> <i>[pause]</i> Today we will take you to their home, Bandarban, and then we will ask one honest question: is there any truth in that label?</p>
  </div>
 </section>
 
@@ -147,20 +167,53 @@ svg{text-shadow:none}svg text{font-family:var(--sans)}
 <section class="slide">
  <div class="kick r">Geography · Landscape and climate</div>
  <h2 class="r" style="--i:1">Where the clouds sit <em>below you</em></h2>
- <div class="g g4">
+ <div class="g g3">
   <div class="card r" style="--i:2"><h3>Peaks</h3><ul><li><b>Tazingdong</b>, officially the highest</li><li><b>Keokradong</b></li><li><b>Saka Haphong</b>, about 1,052 m, measured higher by trekkers</li></ul></div>
-  <div class="card r" style="--i:3"><h3>Rivers</h3><ul><li><b>Sangu</b> (Shankha): rises in the Arakan Hills, flows north</li><li><b>Matamuhuri</b></li></ul></div>
-  <div class="card r" style="--i:4"><h3>Climate</h3><ul><li>Tropical monsoon</li><li>Heavy rain: about <b>2,500–3,800 mm</b> a year in the southern hill tracts</li><li>Cool, misty winters</li></ul></div>
-  <div class="card r" style="--i:5"><h3>The name</h3><ul><li>Legend: monkeys formed a line to cross a swollen stream</li><li>In Marma, <b>“maak”</b> is monkey and <b>“chi”</b> is dam</li></ul></div>
+  <div class="card r" style="--i:3"><h3>Climate</h3><ul><li>Tropical monsoon</li><li>Heavy rain: about <b>2,500–3,800 mm</b> a year in the southern hill tracts</li><li>Cool, misty winters</li></ul></div>
+  <div class="card r" style="--i:4"><h3>The name</h3><ul><li>Legend: monkeys formed a line to cross a swollen stream</li><li>In Marma, <b>“maak”</b> is monkey and <b>“chi”</b> is dam</li></ul></div>
  </div>
- <div class="src r" style="--i:6">Sources: Banglapedia; Bandarban District Portal (name legend); peak heights differ between official and field measurements.</div>
- <div class="next r" style="--i:7">Up next <i>→ <span data-n="2"></span></i></div>
+ <div class="src r" style="--i:5">Sources: Banglapedia; Bandarban District Portal (name legend); peak heights differ between official and field measurements.</div>
  <div class="sn" data-s="1">
   <p>Now, what does the land look like? Imagine long green ridges, one behind another, and on winter mornings a white sea of cloud below your feet.</p>
   <p>Bandarban has some of the highest peaks in the country. Officially, Tazingdong is the highest. However, trekkers measured another summit, Saka Haphong, at about one thousand and fifty-two metres, so the debate continues. Keokradong is another famous peak.</p>
-  <p>Two main rivers run through these hills: the Sangu and the Matamuhuri. The Sangu begins in the Arakan Hills and, unusually, flows towards the north. The climate is tropical monsoon, with very heavy rain in summer and cool, misty winters.</p>
-  <p>Even the name has a story. According to the district portal, monkeys once held on to one another to cross a flooded stream. In the Marma language, “maak” means monkey and “chi” means dam. That is how we got “Bandarban”.</p>
-  <p>So that is the land. But a land is nothing without its people. To tell you about them, I now invite <span data-n="2"></span>.</p>
+  <p>The climate is tropical monsoon, with very heavy rain in summer and cool, misty winters.</p>
+  <p>Even the name has a story. According to the district portal, monkeys once held on to one another to cross a flooded stream. In the Marma language, “maak” means monkey and “chi” means dam. That is how we got “Bandarban”. And where there are streams, there are rivers. Two of them shape this district.</p>
+ </div>
+</section>
+
+<section class="slide vs vriver" data-video="sangu">
+ <div class="vcard">
+  <div class="kick r">Geography · River 1</div>
+  <h2 class="r" style="--i:1">The <em>Sangu</em> <span style="font-size:40px;font-weight:400">(Shankha)</span></h2>
+  <ul class="r" style="--i:2">
+   <li>Rises in the <b>Arakan Hills</b> near the Myanmar border</li>
+   <li>Unusually, it flows <b>north</b> through Thanchi, Ruma and Bandarban town, then turns west to the Bay of Bengal</li>
+   <li>Still the main “road” to Remakri and Nafakhum: rapids and giant rocks</li>
+  </ul>
+ </div>
+ <div class="src r" style="--i:3">Source: Banglapedia, “Sangu River”. Video: boat ride on the Sangu (supplied clip).</div>
+ <div class="sn" data-s="1">
+  <p>This is the Sangu, also called the Shankha. <i>[let the video play for a moment]</i> According to Banglapedia, it rises in the Arakan Hills near the Myanmar border. Then, unusually for a river in Bangladesh, it flows towards the north, through Thanchi, Ruma and Bandarban town, before turning west to reach the Bay of Bengal.</p>
+  <p>For many villages, this river is still the road. In the upper Sangu there are few roads, so people travel by long wooden boats like the ones you see, pushing through rapids and past huge rocks. This is also how tourists reach Remakri and the Nafakhum waterfall.</p>
+ </div>
+</section>
+
+<section class="slide vs vriver" data-video="matamuhuri">
+ <div class="vcard">
+  <div class="kick r">Geography · River 2</div>
+  <h2 class="r" style="--i:1">The <em>Matamuhuri</em></h2>
+  <ul class="r" style="--i:2">
+   <li>Rises in the hills of southern Bandarban, near the Myanmar border</li>
+   <li>Winds through <b>Alikadam</b> and <b>Lama</b>, then Chakaria in Cox’s Bazar, to the sea</li>
+   <li>Brown with silt in the monsoon; a lifeline for farming, fishing and transport</li>
+  </ul>
+ </div>
+ <div class="src r" style="--i:3">Source: Banglapedia, “Matamuhuri River”. Video: Ruposhi Bangla (aerial footage).</div>
+ <div class="next r" style="--i:4">Up next <i>→ <span data-n="2"></span></i></div>
+ <div class="sn" data-s="1">
+  <p>The second river is the Matamuhuri. <i>[pause]</i> It also begins in the hills near the Myanmar border, in the south of Bandarban. From there it winds through Alikadam and Lama, then crosses Chakaria in Cox’s Bazar and reaches the sea.</p>
+  <p>As you can see from above, it bends again and again between green hills. In the monsoon, it turns brown with silt from the slopes. For the people along its banks, it is a lifeline: it waters their fields, gives them fish, and carries people and goods.</p>
+  <p>So that is the land: high hills, heavy rain and two great rivers. But a land is nothing without its people. To tell you about them, I now invite <span data-n="2"></span>.</p>
  </div>
 </section>
 
@@ -257,24 +310,18 @@ svg{text-shadow:none}svg text{font-family:var(--sans)}
  </div>
 </section>
 
-<section class="slide">
+<section class="slide vs vfood" data-video="food">
  <div class="kick r">Local food</div>
  <h2 class="r" style="--i:1">Taste <em>the hills</em></h2>
- <div class="g g3">
-  <div class="card r" style="--i:2">
-   <svg class="art" viewBox="0 0 400 132" preserveAspectRatio="xMidYMid slice"><rect width="400" height="132" fill="#f5e6cf"/><path d="M110 56H290Q275 126 200 126T110 56Z" fill="#c9d8d2"/><ellipse cx="200" cy="56" rx="90" ry="17" fill="#d9a65a"/><path d="M135 56q20 -14 40 0t40 0t45 -2M150 62q20 -12 40 0t45 0" stroke="#fff6df" stroke-width="4" fill="none"/><path d="M225 50L300 6M240 56L316 16" stroke="#e0b978" stroke-width="5"/></svg>
-   <h3>Mundi</h3><p>A Marma soup of <b>handmade rice noodles</b>. Easy to find in Bandarban town.</p></div>
-  <div class="card r" style="--i:3">
-   <svg class="art" viewBox="0 0 400 132" preserveAspectRatio="xMidYMid slice"><rect width="400" height="132" fill="#f5e6cf"/><g transform="rotate(-14 200 66)"><rect x="80" y="44" width="240" height="46" rx="12" fill="#86a64d"/><path d="M140 44v46M215 44v46M280 44v46" stroke="#4f6a2b" stroke-width="6"/><ellipse cx="320" cy="67" rx="12" ry="23" fill="#d8c48a"/></g><path d="M120 132q8-30 24-10q10-34 28-4q14-32 28 0q16-24 24 14Z" fill="#f08a4e"/></svg>
-   <h3>Bamboo chicken</h3><p>Chicken and spices cooked <b>inside a bamboo tube</b> over fire, often eaten with sticky binni rice.</p></div>
-  <div class="card r" style="--i:4">
-   <svg class="art" viewBox="0 0 400 132" preserveAspectRatio="xMidYMid slice"><rect width="400" height="132" fill="#e4efd9"/><ellipse cx="200" cy="92" rx="104" ry="30" fill="#d8d2c4"/><ellipse cx="200" cy="86" rx="74" ry="18" fill="#8a5a45"/><path d="M96 40q40-30 62 16q-44 10-62-16ZM304 36q-44-26-60 22q42 8 60-22Z" fill="#7fbf6a"/></svg>
-   <h3>Nappi</h3><p>A <b>fermented</b> fish or shrimp paste. A little gives a deep, salty flavour to vegetables.</p></div>
+ <div class="g foodlist">
+  <div class="vcard r" style="--i:2"><h3><span class="arw">←</span> Mundi</h3><p>A Marma soup of <b>handmade rice noodles</b>. Easy to find in Bandarban town.</p></div>
+  <div class="vcard r" style="--i:3"><h3>Bamboo chicken <span class="arw">→</span></h3><p>Chicken and spices cooked <b>inside a bamboo tube</b> over fire, often eaten with sticky binni rice.</p></div>
+  <div class="vcard r" style="--i:4"><h3>Nappi</h3><p>A <b>fermented</b> fish or shrimp paste. A little gives a deep, salty flavour to vegetables.</p></div>
  </div>
- <div class="src r" style="--i:5">Sources: Dhaka Tribune; The Financial Express; The Business Standard. Illustrations: original.</div>
+ <div class="src r" style="--i:5">Sources: Dhaka Tribune; The Financial Express; The Business Standard. Videos: supplied clips; bamboo chicken by FILMIGO.</div>
  <div class="next r" style="--i:6">Up next <i>→ <span data-n="3"></span></i></div>
  <div class="sn" data-s="2">
-  <p>And no journey is complete without food. In Bandarban town, you should try mundi, a Marma soup made with handmade rice noodles. There is also bamboo chicken, cooked inside a bamboo tube, which gives it a smoky smell. Finally, there is nappi, a fermented fish or shrimp paste that adds a strong, salty flavour.</p>
+  <p>And no journey is complete without food. In Bandarban town, you should try mundi, a Marma soup made with handmade rice noodles. <i>[point left]</i> Here you can see bowls of it being served. There is also bamboo chicken. <i>[point right]</i> The chicken and spices are packed inside a bamboo tube and cooked over fire, which gives it a smoky smell. Finally, there is nappi, a fermented fish or shrimp paste that adds a strong, salty flavour.</p>
   <p>So, they have their own languages, festivals, heroes and food, all rooted here. Why, then, do so many people still call them Chinese? <span data-n="3"></span> will answer that question.</p>
  </div>
 </section>
@@ -415,6 +462,8 @@ svg{text-shadow:none}svg text{font-family:var(--sans)}
   <p>Banglapedia. (n.d.). <i>Chittagong Hill Tracts</i>. https://en.banglapedia.org/index.php/Chittagong_Hill_Tracts</p>
   <p>Banglapedia. (n.d.). <i>Marma, The</i>. https://en.banglapedia.org/index.php/Marma,_The</p>
   <p>Banglapedia. (n.d.). <i>Bawm, The</i>; <i>Mru, The</i>. https://en.banglapedia.org</p>
+  <p>Banglapedia. (n.d.). <i>Matamuhuri River</i>. https://en.banglapedia.org/index.php/Matamuhuri_River</p>
+  <p>Banglapedia. (n.d.). <i>Sangu River</i>. https://en.banglapedia.org/index.php/Sangu_River</p>
   <p>Bandarban District Portal. (n.d.). <i>District branding</i>. https://bandarban.gov.bd</p>
   <p>bdnews24.com. (2026, February 21). Report on the Mro script. https://bdnews24.com/bangladesh/a0104a736562</p>
   <p>Constitution of the People’s Republic of Bangladesh, arts. 23A, 28. http://bdlaws.minlaw.gov.bd/act-367.html</p>
@@ -432,7 +481,7 @@ svg{text-shadow:none}svg text{font-family:var(--sans)}
   <p>The Financial Express. (n.d.). Traditional dishes of hill communities. https://thefinancialexpress.com.bd</p>
   <p>Wikipedia. (n.d.). <i>Marma people; Mru people; Bawm people; Rajpunyah; Saka Haphong</i>. https://en.wikipedia.org</p>
  </div>
- <div class="src r" style="--i:2">All illustrations, maps, background animation and music are original, made for this presentation.</div>
+ <div class="src r" style="--i:2">Illustrations, maps, background animation and music: original. Video clips: supplied by the group; Matamuhuri aerial by Ruposhi Bangla; bamboo chicken by FILMIGO.</div>
 </section>
 </div>
 
@@ -485,8 +534,8 @@ const CAMS={
  bankR: [3.4,.49, .40, 3.5, 1,   1.8,-1.5],
  tele:  [4.6,.50,-.06, 0,   1.9, 1.0, 0],
  low:   [1.9,.56,-.16,-1.5, 1,   2.8, 0]};
-const ORDER=['hero','calm','aerial','aerial','valley','bankL','bankR','tele','low','bankL','calm','tele','aerial','bankR','hero','valley','calm','hero','aerial'];
-let target=CAMS.hero.slice(),cur=target.slice(),bgOn=true;
+const ORDER=['hero','aerial','aerial','valley','low','valley','bankL','bankR','tele','low','bankL','calm','tele','aerial','bankR','hero','valley','calm','hero','aerial'];
+let target=CAMS.hero.slice(),cur=target.slice(),bgOn=true,bgHidden=false,bgHideT=null;
 
 const BG=(()=>{
  const cv=$('bg'),c=cv.getContext('2d',{alpha:false});
@@ -558,7 +607,7 @@ BG.size();let rsz;addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeou
 let last=performance.now(),T=0;
 function loop(now){requestAnimationFrame(loop);if(now-last<14)return;const dt=Math.min(.05,(now-last)/1000);last=now;
  const k=1-Math.pow(.42,dt);cur=cur.map((v,i)=>v+(target[i]-v)*k);
- if(bgOn)T+=dt;BG.draw(bgOn?dt:0,T,cur);BG.perf(dt)}
+ if(bgOn)T+=dt;if(bgHidden)return;BG.draw(bgOn?dt:0,T,cur);BG.perf(dt)}
 requestAnimationFrame(loop);
 
 /* ===== MUSIC: original, generated live (soft pad, bamboo-style flute, stream) ===== */
@@ -611,10 +660,22 @@ let cur_i=0,t0=null;
 function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);$('stage').style.transform=`scale(${s}) translate(-50%,-50%)`}
 addEventListener('resize',fit);fit();
 function notes(){const sn=S[cur_i].querySelector('.sn');$('notes').innerHTML='<h4>Slide '+(cur_i+1)+(sn?' · Speaker '+sn.dataset.s+' · '+TEAM[sn.dataset.s-1].short:'')+'</h4>'+(sn?sn.innerHTML:'<p>No script for this slide.</p>')}
+/* videos play (looping) only while their slide is open; full-screen ones also pause the canvas behind them */
+function videos(id){
+ let full=false;
+ document.querySelectorAll('#vids>[data-for]').forEach(el=>{
+  const on=el.dataset.for===id,v=el.tagName==='VIDEO'?el:el.querySelector('video');
+  if(on&&el.classList.contains('vfull'))full=true;
+  if(on){if(!el.classList.contains('show')){try{v.currentTime=0}catch(e){}}el.classList.add('show');v.play().catch(()=>{})}
+  else{el.classList.remove('show');v.pause()}
+ });
+ clearTimeout(bgHideT);bgHidden=false;if(full)bgHideT=setTimeout(()=>bgHidden=true,900);
+}
 function go(n){
  cur_i=Math.max(0,Math.min(S.length-1,n));
  S.forEach((s,k)=>s.classList.toggle('on',k===cur_i));
- target=CAMS[ORDER[cur_i]].slice();
+ target=CAMS[ORDER[cur_i]||'calm'].slice();
+ videos(S[cur_i].dataset.video);
  $('bar').style.width=(cur_i+1)/S.length*100+'%';$('count').textContent=(cur_i+1)+' / '+S.length;
  if(cur_i>0&&!t0)t0=Date.now();notes();
  try{history.replaceState(null,'','#s'+(cur_i+1))}catch(e){}
