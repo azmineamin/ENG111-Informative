@@ -88,7 +88,8 @@ svg{text-shadow:none}svg text{font-family:var(--sans)}
 #vids>.show{opacity:1;visibility:visible}
 .vfull{inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 .vside{top:0;bottom:0;width:28vw;background:#000}
-.vside video{width:100%;height:100%;object-fit:cover;display:block}
+.vside video,.vwash video{width:100%;height:100%;object-fit:cover;display:block}
+.vwash::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 75% at 50% 50%,rgba(255,255,255,.42),rgba(255,255,255,.18) 75%,rgba(255,255,255,.08))}
 .vl{left:0}.vr{right:0}
 .vside figcaption{position:absolute;left:50%;bottom:10vh;transform:translateX(-50%);font:700 clamp(14px,1.7vw,30px) var(--serif);background:rgba(255,255,255,.9);color:var(--ink);padding:.35em 1.1em;border-radius:99px;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .vcard{background:rgba(255,255,255,.86);border-radius:22px;padding:26px 32px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 14px 40px rgba(0,0,0,.25)}
@@ -118,6 +119,7 @@ svg{text-shadow:none}svg text{font-family:var(--sans)}
 <body>
 <canvas id="bg"></canvas><div id="veil"></div><div id="bar"></div>
 <div id="vids">
+ <figure class="vfull vwash" data-for="aerial"><video src="media/aerial.mp4" muted loop playsinline preload="auto"></video></figure>
  <video class="vfull" data-for="sangu" src="media/sangu.mp4" muted loop playsinline preload="auto"></video>
  <video class="vfull" data-for="matamuhuri" src="media/matamuhuri.mp4" muted loop playsinline preload="auto"></video>
  <figure class="vside vl" data-for="food"><video src="media/mundi.mp4" muted loop playsinline preload="auto"></video><figcaption>Mundi</figcaption></figure>
@@ -126,7 +128,7 @@ svg{text-shadow:none}svg text{font-family:var(--sans)}
 <div id="stage">
 
 <!-- ========== SPEAKER 1 ========== -->
-<section class="slide title">
+<section class="slide title" data-video="aerial">
  <div class="kick r">Group Informative Speech · ENG111</div>
  <h1 class="r" style="--i:1">Bandarban</h1>
  <div class="tagline r" style="--i:2">Hills, rivers, many peoples, and one mistaken label</div>
@@ -137,7 +139,7 @@ svg{text-shadow:none}svg text{font-family:var(--sans)}
  </div>
 </section>
 
-<section class="slide">
+<section class="slide" data-video="aerial">
  <div class="kick r">Our journey</div>
  <h2 class="r" style="--i:1">Three speakers, <em>one district</em></h2>
  <div class="road">
@@ -150,7 +152,7 @@ svg{text-shadow:none}svg text{font-family:var(--sans)}
  </div>
 </section>
 
-<section class="slide">
+<section class="slide" data-video="aerial">
  <div class="kick r">Geography · Location</div>
  <h2 class="r" style="--i:1">The south-eastern <em>corner</em></h2>
  <div style="display:grid;grid-template-columns:auto 1fr;gap:50px;align-items:center">
@@ -506,7 +508,7 @@ svg{text-shadow:none}svg text{font-family:var(--sans)}
   <p>The Financial Express. (n.d.). Traditional dishes of hill communities. https://thefinancialexpress.com.bd</p>
   <p>Wikipedia. (n.d.). <i>Marma people; Mru people; Bawm people; Rajpunyah; Saka Haphong</i>. https://en.wikipedia.org</p>
  </div>
- <div class="src r" style="--i:2">Illustrations, maps, background animation and music: original. Video clips: supplied by the group; Matamuhuri aerial by Ruposhi Bangla; bamboo chicken by FILMIGO.</div>
+ <div class="src r" style="--i:2">Illustrations, maps, background animation and music: original. Video clips: supplied by the group (including the Bandarban aerial opening); Matamuhuri aerial by Ruposhi Bangla; bamboo chicken by FILMIGO.</div>
 </section>
 </div>
 
