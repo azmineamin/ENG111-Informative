@@ -78,6 +78,14 @@ svg{text-shadow:none}svg text{font-family:var(--sans)}
 #notes p{font-size:17px;line-height:1.58;margin-bottom:12px;color:#1b302c}
 #notes p i{color:var(--jade);font-style:normal;font-size:13px}
 .sn{display:none}
+.photo-slide h2{font-size:56px;margin-bottom:22px}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.photo{margin:0;background:#fff;padding:8px;border-radius:18px;box-shadow:0 14px 38px rgba(24,60,58,.22)}
+.photo img{display:block;width:100%;height:430px;object-fit:cover;border-radius:12px}
+.facts{margin-top:20px;gap:20px}
+.facts p{background:var(--card);border-radius:14px;padding:12px 18px;font-size:22px;line-height:1.35}
+.dress{display:grid;grid-template-columns:1.15fr 1fr;gap:34px;align-items:center}
+.dress .photo img{height:500px}
 .mapbox{position:relative;padding:8px;height:610px;aspect-ratio:318.75/433.12;box-sizing:content-box}
 .mapbox img,.mapbox svg{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);border-radius:12px}
 .ml text{font:700 13px var(--sans);fill:#122c27;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
@@ -132,6 +140,7 @@ svg{text-shadow:none}svg text{font-family:var(--sans)}
  <video class="vfull" data-for="sungsangpara" src="media/sungsangpara.mp4" muted loop playsinline preload="metadata"></video>
  <video class="vfull" data-for="rivers" src="media/rivers.mp4" muted loop playsinline preload="metadata"></video>
  <video class="vfull" data-for="munlai" src="media/munlai.mp4" muted loop playsinline preload="metadata"></video>
+ <video class="vfull" data-for="machang" src="media/machang.mp4" muted loop playsinline preload="metadata"></video>
  <video class="vfull" data-for="sangu" src="media/sangu.mp4" muted loop playsinline preload="metadata"></video>
  <video class="vfull" data-for="matamuhuri" src="media/matamuhuri.mp4" muted loop playsinline preload="metadata"></video>
  <figure class="vside vl" data-for="food"><video src="media/mundi.mp4" muted loop playsinline preload="metadata"></video><figcaption>Mundi</figcaption></figure>
@@ -316,23 +325,51 @@ svg{text-shadow:none}svg text{font-family:var(--sans)}
  </div>
 </section>
 
-<section class="slide">
- <div class="kick r">Culture · Festivals, dress and homes</div>
- <h2 class="r" style="--i:1">When the New Year arrives, <em>water flies</em></h2>
- <div class="g g3">
-  <div class="card r" style="--i:2">
-   <svg class="art" viewBox="0 0 400 132" preserveAspectRatio="xMidYMid slice"><rect width="400" height="132" fill="#cfeaf1"/><g fill="none" stroke="#2f97b8" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14"><path d="M20 120Q120 -30 210 100"/><path d="M380 120Q290 -40 185 105"/><path d="M60 132Q150 20 240 128"/><path d="M340 132Q260 10 150 126"/></g><circle cx="200" cy="38" r="15" fill="#f0a63a"/></svg>
-   <h3>Sangrai</h3><ul><li>Marma New Year, mid-April</li><li>Water festival: blessing and goodwill</li><li><b>Rajpunyah:</b> the Bohmong king’s tax festival, since 1875</li></ul></div>
-  <div class="card r" style="--i:3">
-   <svg class="art" viewBox="0 0 400 132" preserveAspectRatio="xMidYMid slice"><defs><pattern id="wv" width="48" height="132" patternUnits="userSpaceOnUse"><rect width="48" height="132" fill="#7c2431"/><rect y="14" width="48" height="10" fill="#f2c46d"/><rect y="108" width="48" height="10" fill="#f2c46d"/><path d="M0 66L24 40L48 66L24 92Z" fill="#14343a"/><path d="M12 66L24 53L36 66L24 79Z" fill="#7fd6b4"/></pattern></defs><rect width="400" height="132" fill="url(#wv)"/></svg>
-   <h3>Woven dress</h3><ul><li>Marma <b>thami</b> (sarong) and <b>angi</b> (blouse)</li><li>Many families weave their own cloth</li><li><b>Bawm</b> bamboo dance</li></ul></div>
-  <div class="card r" style="--i:4">
-   <svg class="art" viewBox="0 0 400 132" preserveAspectRatio="xMidYMid slice"><rect width="400" height="132" fill="#d7ecdf"/><path d="M0 105Q110 70 220 100T400 90V132H0Z" fill="#8fc39d"/><g stroke="#e0b978" stroke-width="5"><path d="M140 82V122M180 82V120M220 82V118M260 82V116"/></g><rect x="130" y="52" width="140" height="32" fill="#b98a4e"/><path d="M112 54L200 14L288 54Z" fill="#7a5a32"/><rect x="188" y="62" width="22" height="22" fill="#3a2a17"/><path d="M200 84L170 122" stroke="#e0b978" stroke-width="4"/></svg>
-   <h3>Machang homes</h3><ul><li>Bamboo houses on raised platforms</li><li>Space below for wood, animals and weaving</li><li><b>Mro plung:</b> a gourd and bamboo mouth organ</li></ul></div>
+<section class="slide photo-slide">
+ <div class="kick r">Culture · Festival</div>
+ <h2 class="r" style="--i:1">Sangrai: when the New Year arrives, <em>water flies</em></h2>
+ <div class="photos">
+  <figure class="photo r" style="--i:2"><img src="media/sangrai1.jpg" alt="Young people pour water on each other across water troughs under a decorated canopy at a Sangrai water festival"></figure>
+  <figure class="photo r" style="--i:3"><img src="media/sangrai2.jpg" alt="A crowd in colourful dress splashing water at a Sangrai celebration"></figure>
  </div>
- <div class="src r" style="--i:5">Sources: Banglapedia (“Marma”, “Bawm”, “Mru”); Dhaka Tribune; Wikipedia, “Rajpunyah”. Illustrations: original.</div>
+ <div class="g g3 facts r" style="--i:4">
+  <p><b>Marma New Year</b>, mid-April</p>
+  <p>Water splashing as a <b>blessing</b> and goodwill</p>
+  <p><b>Rajpunyah:</b> the Bohmong king’s tax festival, since 1875</p>
+ </div>
+ <div class="src r" style="--i:5">Sources: Banglapedia, “Marma, The”; Wikipedia, “Rajpunyah”. Photos: supplied by the group.</div>
  <div class="sn" data-s="2">
-  <p>Their culture is just as colourful. In mid-April, the Marma celebrate Sangrai, their New Year, and people splash water on one another as a blessing. Another event is Rajpunyah, when the Bohmong king receives land tax in a grand fair, a custom dating from 1875. In daily life, many Marma wear the thami and angi, and many families live in bamboo houses on raised platforms called machang. The Mro, meanwhile, are known for the plung, a mouth organ made from bamboo and gourd.</p>
+  <p>Their culture is just as colourful. In mid-April, the Marma celebrate Sangrai, their New Year. <i>[point to the photos]</i> As you can see, people splash water on one another as a blessing, to wash away the old year. Another event is Rajpunyah, when the Bohmong king receives land tax in a grand fair, a custom dating from 1875.</p>
+ </div>
+</section>
+
+<section class="slide photo-slide">
+ <div class="kick r">Culture · Dress</div>
+ <h2 class="r" style="--i:1">Woven by <em>their own hands</em></h2>
+ <div class="dress">
+  <figure class="photo r" style="--i:2"><img src="media/woven_dress.jpg" alt="A woman weaving blue cloth with coloured stripes on a home loom inside a bamboo house"></figure>
+  <div class="card r" style="--i:3"><ul>
+   <li>Marma <b>thami</b> (sarong) and <b>angi</b> (blouse)</li>
+   <li>Many families weave their own cloth at home</li>
+   <li>Each community has its own colours and patterns</li>
+   <li><b>Bawm</b> bamboo dance</li>
+  </ul></div>
+ </div>
+ <div class="src r" style="--i:4">Sources: Banglapedia (“Marma”, “Bawm”). Photo: supplied by the group.</div>
+ <div class="sn" data-s="2">
+  <p>In daily life, many Marma women wear the thami and angi. <i>[point to the photo]</i> Many families still weave their own cloth at home, on looms like this one, and each community has its own colours and patterns. The Bawm are also known for their bamboo dance.</p>
+ </div>
+</section>
+
+<section class="slide vs vriver vmini" data-video="machang">
+ <div class="vcard">
+  <div class="kick r">Culture · Homes</div>
+  <h2 class="r" style="--i:1"><em>Machang</em> homes</h2>
+  <p class="r" style="--i:2">Bamboo houses on raised platforms</p>
+ </div>
+ <div class="src r" style="--i:3">Video: Ruposhi Bangla.</div>
+ <div class="sn" data-s="2">
+  <p>Many families live in bamboo houses on raised platforms called machang. <i>[let the video play]</i> The space below keeps wood, animals and the loom dry. The Mro, meanwhile, are known for the plung, a mouth organ made from bamboo and gourd.</p>
  </div>
 </section>
 
@@ -610,7 +647,7 @@ const CAMS={
  bankR: [3.4,.49, .40, 3.5, 1,   1.8,-1.5],
  tele:  [4.6,.50,-.06, 0,   1.9, 1.0, 0],
  low:   [1.9,.56,-.16,-1.5, 1,   2.8, 0]};
-const ORDER=['hero','aerial','aerial','tele','tele','tele','valley','low','valley','bankL','bankR','tele','low','bankL','calm','calm','calm','calm','tele','aerial','bankR','hero','valley','calm','hero','aerial'];
+const ORDER=['hero','aerial','aerial','tele','tele','tele','valley','low','valley','bankL','bankR','calm','calm','tele','low','bankL','calm','calm','calm','calm','tele','aerial','bankR','hero','valley','calm','hero','aerial'];
 let target=CAMS.hero.slice(),cur=target.slice(),bgOn=true,bgHidden=false,bgHideT=null;
 
 const BG=(()=>{
