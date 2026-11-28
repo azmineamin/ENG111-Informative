@@ -147,29 +147,30 @@ svg{text-shadow:none}svg text{font-family:var(--sans)}
 .foodhead h2{font-size:46px;margin:0}
 .fsrc{font-size:12.5px;color:var(--mut);margin-top:4px;max-width:470px;line-height:1.35}
 .vfood .next{bottom:30px;right:40px;font-size:18px;padding:8px 18px}
+#vload{position:fixed;left:14px;top:12px;z-index:60;font:600 13px system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:5px 12px;border-radius:99px;pointer-events:none;transition:opacity .8s}#vload.gone{opacity:0}
 </style>
 </head>
 <body>
 <canvas id="bg"></canvas><div id="veil"></div><div id="bar"></div>
 <div id="vids">
- <figure class="vfull vwash" data-for="aerial"><video src="media/aerial.mp4" muted loop playsinline preload="auto"></video></figure>
- <video class="vfull" data-for="tazingdong" src="media/tazingdong.mp4" muted loop playsinline preload="metadata"></video>
- <video class="vfull" data-for="keokradong" src="media/keokradong.mp4" muted loop playsinline preload="metadata"></video>
- <video class="vfull" data-for="saka_haphong" src="media/saka_haphong.mp4" muted loop playsinline preload="metadata"></video>
- <video class="vfull" data-for="sungsangpara" src="media/sungsangpara.mp4" muted loop playsinline preload="metadata"></video>
- <video class="vfull" data-for="rivers" src="media/rivers.mp4" muted loop playsinline preload="metadata"></video>
- <video class="vfull" data-for="munlai" src="media/munlai.mp4?v=2" muted loop playsinline preload="metadata"></video>
- <video class="vfull" data-for="machang" src="media/machang.mp4" muted loop playsinline preload="metadata"></video>
- <video class="vfull" data-for="golden_temple" src="media/golden_temple.mp4" muted loop playsinline preload="metadata"></video>
- <video class="vfull" data-for="nilgiri" src="media/nilgiri.mp4" muted loop playsinline preload="metadata"></video>
- <video class="vfull" data-for="boga_lake" src="media/boga_lake.mp4" muted loop playsinline preload="metadata"></video>
- <video class="vfull" data-for="nafakhum" src="media/nafakhum.mp4" muted loop playsinline preload="metadata"></video>
- <figure class="vside vpanel vl" data-for="stereotype"><video src="media/stereotype.mp4" muted loop playsinline preload="metadata"></video></figure>
- <video class="vfull" data-for="sangu" src="media/sangu.mp4" muted loop playsinline preload="metadata"></video>
- <video class="vfull" data-for="matamuhuri" src="media/matamuhuri.mp4" muted loop playsinline preload="metadata"></video>
- <figure class="vside vl" data-for="food"><video src="media/mundi.mp4" muted loop playsinline preload="metadata"></video><figcaption>Mundi</figcaption></figure>
- <figure class="vside vm" data-for="food"><video src="media/nappi.mp4" muted loop playsinline preload="metadata"></video><figcaption>Nappi</figcaption></figure>
- <figure class="vside vr" data-for="food"><video src="media/bamboo_chicken.mp4" muted loop playsinline preload="metadata"></video><figcaption>Bamboo chicken</figcaption></figure>
+ <figure class="vfull vwash" data-for="aerial"><video src="media/aerial.mp4" data-size="4080639" muted loop playsinline preload="auto"></video></figure>
+ <video class="vfull" data-for="tazingdong" src="media/tazingdong.mp4" data-size="11298230" muted loop playsinline preload="metadata"></video>
+ <video class="vfull" data-for="keokradong" src="media/keokradong.mp4" data-size="26699704" muted loop playsinline preload="metadata"></video>
+ <video class="vfull" data-for="saka_haphong" src="media/saka_haphong.mp4" data-size="3677939" muted loop playsinline preload="metadata"></video>
+ <video class="vfull" data-for="sungsangpara" src="media/sungsangpara.mp4" data-size="14004880" muted loop playsinline preload="metadata"></video>
+ <video class="vfull" data-for="rivers" src="media/rivers.mp4" data-size="11023320" muted loop playsinline preload="metadata"></video>
+ <video class="vfull" data-for="munlai" src="media/munlai.mp4?v=2" data-size="22547748" muted loop playsinline preload="metadata"></video>
+ <video class="vfull" data-for="machang" src="media/machang.mp4" data-size="14992919" muted loop playsinline preload="metadata"></video>
+ <video class="vfull" data-for="golden_temple" src="media/golden_temple.mp4" data-size="7156474" muted loop playsinline preload="metadata"></video>
+ <video class="vfull" data-for="nilgiri" src="media/nilgiri.mp4" data-size="14310156" muted loop playsinline preload="metadata"></video>
+ <video class="vfull" data-for="boga_lake" src="media/boga_lake.mp4" data-size="6490400" muted loop playsinline preload="metadata"></video>
+ <video class="vfull" data-for="nafakhum" src="media/nafakhum.mp4" data-size="10026885" muted loop playsinline preload="metadata"></video>
+ <figure class="vside vpanel vl" data-for="stereotype"><video src="media/stereotype.mp4" data-size="7354008" muted loop playsinline preload="metadata"></video></figure>
+ <video class="vfull" data-for="sangu" src="media/sangu.mp4" data-size="1154213" muted loop playsinline preload="metadata"></video>
+ <video class="vfull" data-for="matamuhuri" src="media/matamuhuri.mp4" data-size="3349278" muted loop playsinline preload="metadata"></video>
+ <figure class="vside vl" data-for="food"><video src="media/mundi.mp4" data-size="7450067" muted loop playsinline preload="metadata"></video><figcaption>Mundi</figcaption></figure>
+ <figure class="vside vm" data-for="food"><video src="media/nappi.mp4" data-size="1570259" muted loop playsinline preload="metadata"></video><figcaption>Nappi</figcaption></figure>
+ <figure class="vside vr" data-for="food"><video src="media/bamboo_chicken.mp4" data-size="8104131" muted loop playsinline preload="metadata"></video><figcaption>Bamboo chicken</figcaption></figure>
 </div>
 <div id="stage">
 
@@ -838,6 +839,28 @@ addEventListener('keydown',e=>{
 let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur_i+(d<0?1:-1))});
 go((parseInt(location.hash.slice(2))||1)-1);cur=target.slice();
+
+/* download every video once, in slide order, then play from memory: no streaming while presenting */
+(function(){
+ if(location.protocol==='file:')return;            /* local copy reads from disk already */
+ const vs=[...document.querySelectorAll('#vids video')].filter(v=>v.src&&!v.src.startsWith('blob:'));
+ const rank=id=>{const k=S.findIndex(s=>s.dataset.video===id);return k<0?999:k};
+ vs.sort((a,b)=>rank((a.closest('[data-for]')||a).dataset.for)-rank((b.closest('[data-for]')||b).dataset.for));
+ const urls=[...new Set(vs.map(v=>v.src))];if(!urls.length)return;
+ const pill=document.createElement('div');pill.id='vload';document.body.appendChild(pill);
+ let got=0,done=0;const total=urls.reduce((t,u)=>t+(+vs.find(v=>v.src===u).dataset.size||0),0);
+ const show=()=>{pill.textContent=done===urls.length?'Videos ready':'Loading videos '+(total?Math.min(99,Math.round(got/total*100)):0)+'%';};
+ {
+  show();let q=urls.slice();
+  const next=()=>{const u=q.shift();if(!u)return;
+   fetch(u).then(async r=>{if(!r.ok)throw r.status;const rd=r.body.getReader(),parts=[];for(;;){const {done:d,value}=await rd.read();if(d)break;parts.push(value);got+=value.length;show()}
+    const url=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));
+    vs.filter(v=>v.src===u).forEach(v=>{const el=v.closest('[data-for]')||v,on=el.classList.contains('show'),t=v.currentTime;
+     v.src=url;v.preload='auto';if(on){v.addEventListener('loadedmetadata',()=>{try{v.currentTime=t}catch(e){}},{once:true});v.play().catch(()=>{})}});
+   }).catch(()=>{}).finally(()=>{done++;show();if(done===urls.length)setTimeout(()=>pill.classList.add('gone'),2500);next()});};
+  next();next();
+ }
+})();
 </script>
 </body>
 </html>
