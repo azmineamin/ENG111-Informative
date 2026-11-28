@@ -84,6 +84,9 @@ svg{text-shadow:none}svg text{font-family:var(--sans)}
 .photo img{display:block;width:100%;height:430px;object-fit:cover;border-radius:12px}
 .facts{margin-top:20px;gap:20px}
 .facts p{background:var(--card);border-radius:14px;padding:12px 18px;font-size:22px;line-height:1.35}
+.person{display:grid;grid-template-columns:230px 1fr;gap:26px;align-items:start}
+.person .photo{padding:6px}.person .photo img{height:270px;object-position:50% 25%}
+.person li{font-size:24px}
 .dress{display:grid;grid-template-columns:1.15fr 1fr;gap:34px;align-items:center}
 .dress .photo img{height:500px}
 .mapbox{position:relative;padding:8px;height:610px;aspect-ratio:318.75/433.12;box-sizing:content-box}
@@ -427,23 +430,29 @@ svg{text-shadow:none}svg text{font-family:var(--sans)}
 
 <section class="slide">
  <div class="kick r">Famous people</div>
- <h2 class="r" style="--i:1">Courage and <em>an alphabet</em></h2>
- <div class="g g2">
-  <div class="card r" style="--i:2"><h3>U K Ching Marma, <span style="color:var(--gold)">Bir Bikrom</span></h3><ul>
-   <li>Served in the East Pakistan Rifles</li>
-   <li>Fought for Bangladesh in the <b>1971</b> Liberation War</li>
-   <li>The only indigenous freedom fighter honoured with this gallantry award</li>
-  </ul></div>
-  <div class="card r" style="--i:3"><h3>Menley Mro</h3><div class="big" style="font-size:66px;margin:0 0 10px">1980s</div><ul>
-   <li>A teenager from the Chimbuk hills</li>
-   <li>Created the <b>Mro alphabet</b> in the 1980s</li>
-   <li>It is now in Unicode, so it can be typed on computers</li>
-  </ul></div>
+ <h2 class="r" style="--i:1">A soldier and <em>a king</em></h2>
+ <div class="g g2 people">
+  <div class="card person r" style="--i:2">
+   <figure class="photo"><img src="media/uk_ching.jpg" alt="Portrait of U K Ching Marma, an elderly man in a cap and jacket"></figure>
+   <div><h3>U K Ching Marma, <span style="color:var(--gold)">Bir Bikrom</span></h3><ul>
+    <li>Served in the East Pakistan Rifles</li>
+    <li>Fought for Bangladesh in the <b>1971</b> Liberation War</li>
+    <li>The only indigenous freedom fighter honoured with this gallantry award</li>
+   </ul></div>
+  </div>
+  <div class="card person r" style="--i:3">
+   <figure class="photo"><img src="media/raja.jpg" alt="Portrait of Raja Aung Shwe Prue Chowdhury in a white headdress and cream jacket"></figure>
+   <div><h3>Raja Aung Shwe Prue Chowdhury</h3><ul>
+    <li><b>15th Bohmong Raja</b>, traditional chief of the Marma (1998–2012)</li>
+    <li>Elected to the provincial assembly in <b>1970</b></li>
+    <li>State Minister of Bangladesh, 1981–82</li>
+   </ul></div>
+  </div>
  </div>
- <div class="src r" style="--i:4">Sources: The Daily Star (2014); bdnews24.com (2026); Unicode “Mro” block U+16A40–16A6F.</div>
+ <div class="src r" style="--i:4">Sources: The Daily Star (2014); Wikipedia, “Aung Shwe Prue Chowdhury”. Photos: supplied by the group.</div>
  <div class="sn" data-s="2">
   <p>Bandarban has also produced remarkable people. In 1971, a Marma soldier named U K Ching fought for the independence of Bangladesh. He received the Bir Bikrom, and he is the only indigenous freedom fighter to receive that honour. <i>[pause]</i> Please remember him when we discuss who is “foreign”.</p>
-  <p>Another example is Menley Mro. As a teenager in the Chimbuk hills, he created an alphabet for his people, who had no widely used script of their own. Today, that alphabet can be typed on a computer.</p>
+  <p>Another is Raja Aung Shwe Prue Chowdhury, the fifteenth Bohmong Raja, the traditional chief of the Marma. Remember Rajpunyah, the king’s festival? He presided over it from 1998 until his death in 2012. He was also elected to the provincial assembly in 1970 and served as a State Minister of Bangladesh in the early 1980s.</p>
  </div>
 </section>
 
@@ -623,7 +632,6 @@ svg{text-shadow:none}svg text{font-family:var(--sans)}
   <p>Banglapedia. (n.d.). <i>Matamuhuri River</i>. https://en.banglapedia.org/index.php/Matamuhuri_River</p>
   <p>Banglapedia. (n.d.). <i>Sangu River</i>. https://en.banglapedia.org/index.php/Sangu_River</p>
   <p>Bandarban District Portal. (n.d.). <i>District branding</i>. https://bandarban.gov.bd</p>
-  <p>bdnews24.com. (2026, February 21). Report on the Mro script. https://bdnews24.com/bangladesh/a0104a736562</p>
   <p>Constitution of the People’s Republic of Bangladesh, arts. 23A, 28. http://bdlaws.minlaw.gov.bd/act-367.html</p>
   <p>Gazi, N. N., Tamang, R., Singh, V. K., et al. (2013). Genetic structure of Tibeto-Burman populations of Bangladesh. <i>PLOS ONE, 8</i>(10), e75064. https://doi.org/10.1371/journal.pone.0075064</p>
     <p>Htin, K. M. (2015). The Marma from Bangladesh: A “de-Arakanized” community in Chittagong Hill Tracts. <i>Suvannabhumi, 7</i>(2), 133–153.</p>
@@ -637,6 +645,7 @@ svg{text-shadow:none}svg text{font-family:var(--sans)}
   <p>The Daily Star. (n.d.). <i>Golden Temple opens for tourists</i>. https://thedailystar.net/node/1315864</p>
   <p>Dhaka Tribune. (n.d.). <i>Exploring flavours from the hill tracts</i>. https://www.dhakatribune.com/amp/business/366836</p>
   <p>The Financial Express. (n.d.). Traditional dishes of hill communities. https://thefinancialexpress.com.bd</p>
+  <p>Wikipedia. (n.d.). <i>Aung Shwe Prue Chowdhury</i>. https://en.wikipedia.org/wiki/Aung_Shwe_Prue_Chowdhury</p>
   <p>Wikipedia. (n.d.). <i>Marma people; Mru people; Bawm people; Rajpunyah; Saka Haphong</i>. https://en.wikipedia.org</p>
  </div>
  <div class="src r" style="--i:2">Illustrations, maps, background animation and music: original. Video clips: supplied by the group (including the Bandarban aerial opening and the food clips); Matamuhuri aerial by Ruposhi Bangla; bamboo chicken by FILMIGO.</div>
