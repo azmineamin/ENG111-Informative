@@ -87,6 +87,9 @@ svg{text-shadow:none}svg text{font-family:var(--sans)}
 .person{display:grid;grid-template-columns:230px 1fr;gap:26px;align-items:start}
 .person .photo{padding:6px}.person .photo img{height:270px;object-position:50% 25%}
 .person li{font-size:24px}
+.vstereo{padding-left:600px;padding-right:70px}
+.vstereo .quote{font-size:88px!important}
+.vpanel{box-shadow:8px 0 30px rgba(0,0,0,.25)}
 .dress{display:grid;grid-template-columns:1.15fr 1fr;gap:34px;align-items:center}
 .dress .photo img{height:500px}
 .mapbox{position:relative;padding:8px;height:610px;aspect-ratio:318.75/433.12;box-sizing:content-box}
@@ -148,6 +151,7 @@ svg{text-shadow:none}svg text{font-family:var(--sans)}
  <video class="vfull" data-for="nilgiri" src="media/nilgiri.mp4" muted loop playsinline preload="metadata"></video>
  <video class="vfull" data-for="boga_lake" src="media/boga_lake.mp4" muted loop playsinline preload="metadata"></video>
  <video class="vfull" data-for="nafakhum" src="media/nafakhum.mp4" muted loop playsinline preload="metadata"></video>
+ <figure class="vside vpanel vl" data-for="stereotype"><video src="media/stereotype.mp4" muted loop playsinline preload="metadata"></video></figure>
  <video class="vfull" data-for="sangu" src="media/sangu.mp4" muted loop playsinline preload="metadata"></video>
  <video class="vfull" data-for="matamuhuri" src="media/matamuhuri.mp4" muted loop playsinline preload="metadata"></video>
  <figure class="vside vl" data-for="food"><video src="media/mundi.mp4" muted loop playsinline preload="metadata"></video><figcaption>Mundi</figcaption></figure>
@@ -494,14 +498,14 @@ svg{text-shadow:none}svg text{font-family:var(--sans)}
 </section>
 
 <!-- ========== SPEAKER 3 ========== -->
-<section class="slide center">
+<section class="slide center vstereo" data-video="stereotype">
  <div class="kick r">The stereotype</div>
  <div class="quote r" style="--i:1;font-size:100px">“The hill people<br>are <em style="color:var(--rose)">Chinese.</em>”</div>
- <div class="card r" style="--i:3;margin-top:44px;max-width:1050px">
+ <div class="card r" style="--i:3;margin-top:40px">
   <p style="font-size:29px;color:var(--ink)">Often thrown as a mocking slur, <b>“chi ching pong”</b>, face to face and online.</p>
   <p style="margin-top:10px">In a 2025 study of 30 young indigenous people from the Hill Tracts, <b>most</b> said they had been called ethnic slurs such as this.</p>
  </div>
- <div class="src r" style="--i:4">Source: Rofi et al. (2025), CHI Conference on Human Factors in Computing Systems. The slur is quoted only to explain the problem.</div>
+ <div class="src r" style="--i:4">Source: Rofi et al. (2025), CHI Conference on Human Factors in Computing Systems. The slur is quoted only to explain the problem. Video: supplied clip.</div>
  <div class="sn" data-s="3">
   <p>Now back to our opening question. The stereotype says, “The hill people are Chinese.” Sometimes it is a question, and sometimes a mocking sound, “chi ching pong”. I say it only once, because it is a slur. <i>[pause]</i> In a 2025 study of thirty young indigenous people from the Hill Tracts, most had been called slurs like this.</p>
  </div>
@@ -817,7 +821,7 @@ function videos(id){
  let full=false;
  document.querySelectorAll('#vids>[data-for]').forEach(el=>{
   const on=el.dataset.for===id,v=el.tagName==='VIDEO'?el:el.querySelector('video');
-  if(on&&(el.classList.contains('vfull')||el.classList.contains('vside')))full=true;   /* the three food columns also cover the whole screen */
+  if(on&&(el.classList.contains('vfull')||(el.classList.contains('vside')&&!el.classList.contains('vpanel'))))full=true;   /* the three food columns also cover the whole screen */
   if(on){if(!el.classList.contains('show')){try{v.currentTime=0}catch(e){}}el.classList.add('show');v.play().catch(()=>{})}
   else{el.classList.remove('show');v.pause()}
  });
